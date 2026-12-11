@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,17 @@ export default function UploadSection({ onUploadComplete }) {
 
   const AUDIO_EXT = /\.(mp3|wav|m4a|aac|ogg|oga|flac|mp4)$/i;
 
+  // If a drop misses the box, stop the browser opening the folder as a page
+  useEffect(() => {
+    const block = (e) => e.preventDefault();
+    window.addEventListener('dragover', block);
+    window.addEventListener('drop', block);
+    return () => {
+      window.removeEventListener('dragover', block);
+      window.removeEventListener('drop', block);
+    };
+  }, []);
+
   const processFiles = async (fileList) => {
     const files = Array.from(fileList || []).filter(f => AUDIO_EXT.test(f.name));
     if (files.length === 0) {
@@ -31,11 +42,9 @@ export default function UploadSection({ onUploadComplete }) {
 
     const uploaded = [];
     const failed = [];
+    let done = 0;
 
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      setProgress({ current: i + 1, total: files.length });
-
+    const uploadOne = async (file) => {
       try {
         const { file_url } = await base44.integrations.Core.UploadFile({ file });
 
@@ -63,11 +72,27 @@ export default function UploadSection({ onUploadComplete }) {
         uploaded.push(title);
       } catch (err) {
         failed.push(file.name);
+      } finally {
+        done += 1;
+        setProgress({ current: done, total: files.length });
       }
-    }
+    };
+
+    // Three at a time so a 300-file folder finishes fast without tripping rate limits
+    const queue = [...files];
+    await Promise.all(
+      Array.from({ length: Math.min(3, files.length) }, async () => {
+        while (queue.length > 0) {
+          const file = queue.shift();
+          if (file) await uploadOne(file);
+        }
+      })
+    );
 
     if (uploaded.length > 0) toast.success(`Uploaded ${uploaded.length} track(s)`);
-    if (failed.length > 0) toast.error(`Failed: ${failed.join(', ')}`);
+    if (failed.length > 0) {
+      toast.error(`${failed.length} file(s) failed: ${failed.slice(0, 4).join(', ')}${failed.length > 4 ? '...' : ''}`);
+    }
 
     setUploading(false);
     setProgress({ current: 0, total: 0 });
@@ -182,7 +207,8 @@ export default function UploadSection({ onUploadComplete }) {
             {uploading ? (
               <div className="flex flex-col items-center gap-2">
                 <Loader2 className="w-8 h-8 animate-spin" style={{color: '#7a1f30'}} />
-                <p className="text-slate-700 text-sm">Processing {progress.current}/{progress.total}...</p>
+                <p className="text-slate-700 text-sm">Uploading {progress.current} of {progress.total}...</p>
+                <p className="text-slate-500 text-xs">Keep this tab open until it finishes</p>
                 <div className="w-48 h-1.5 bg-slate-200 rounded-full overflow-hidden">
                   <div className="h-full transition-all" style={{ width: `${(progress.current / progress.total) * 100}%`, backgroundColor: '#7a1f30' }} />
                 </div>

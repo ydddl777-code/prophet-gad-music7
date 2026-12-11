@@ -9,6 +9,7 @@ import { toast } from "sonner";
 
 export default function UploadSection({ onUploadComplete }) {
   const [uploading, setUploading] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [progress, setProgress] = useState({ current: 0, total: 0 });
   const [defaults, setDefaults] = useState({
     language: 'English',
@@ -79,6 +80,48 @@ export default function UploadSection({ onUploadComplete }) {
     input.value = '';
   };
 
+  // readEntries returns at most ~100 entries per call, so keep reading until empty
+  const readAllEntries = (reader) => new Promise((resolve) => {
+    const all = [];
+    const read = () => reader.readEntries(entries => {
+      if (entries.length === 0) return resolve(all);
+      all.push(...entries);
+      read();
+    }, () => resolve(all));
+    read();
+  });
+
+  const collectFiles = async (entry) => {
+    if (!entry) return [];
+    if (entry.isFile) {
+      return await new Promise(res => entry.file(f => res([f]), () => res([])));
+    }
+    if (entry.isDirectory) {
+      const entries = await readAllEntries(entry.createReader());
+      const nested = await Promise.all(entries.map(collectFiles));
+      return nested.flat();
+    }
+    return [];
+  };
+
+  const handleDrop = async (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    if (uploading) return;
+
+    const items = Array.from(e.dataTransfer.items || []);
+    const entries = items
+      .filter(i => i.kind === 'file' && i.webkitGetAsEntry)
+      .map(i => i.webkitGetAsEntry())
+      .filter(Boolean);
+
+    const files = entries.length > 0
+      ? (await Promise.all(entries.map(collectFiles))).flat()
+      : Array.from(e.dataTransfer.files || []);
+
+    await processFiles(files);
+  };
+
   return (
     <Card className="border border-slate-200 bg-white">
       <CardContent className="p-6">
@@ -127,7 +170,15 @@ export default function UploadSection({ onUploadComplete }) {
         </div>
 
         <label htmlFor="file-upload" className="cursor-pointer">
-          <div className="border-2 border-dashed border-slate-300 rounded-lg p-6 text-center hover:border-[#7a1f30] transition-colors">
+          <div
+            onDragOver={e => { e.preventDefault(); if (!uploading) setIsDragging(true); }}
+            onDragEnter={e => { e.preventDefault(); if (!uploading) setIsDragging(true); }}
+            onDragLeave={e => { e.preventDefault(); setIsDragging(false); }}
+            onDrop={handleDrop}
+            className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${
+              isDragging ? 'border-[#7a1f30] bg-rose-50' : 'border-slate-300 hover:border-[#7a1f30]'
+            }`}
+          >
             {uploading ? (
               <div className="flex flex-col items-center gap-2">
                 <Loader2 className="w-8 h-8 animate-spin" style={{color: '#7a1f30'}} />
@@ -139,8 +190,10 @@ export default function UploadSection({ onUploadComplete }) {
             ) : (
               <div className="flex flex-col items-center gap-2">
                 <Music className="w-8 h-8 text-slate-400" />
-                <p className="text-slate-600 text-sm">Click to select audio files</p>
-                <p className="text-slate-500 text-xs">All tracks attributed to Prophet Gad</p>
+                <p className="text-slate-600 text-sm font-medium">
+                  {isDragging ? 'Drop it here' : 'Drag a folder here, or click to select files'}
+                </p>
+                <p className="text-slate-500 text-xs">Whole folders and subfolders welcome. All tracks attributed to Prophet Gad</p>
               </div>
             )}
           </div>

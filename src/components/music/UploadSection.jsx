@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Upload, Music, Loader2 } from 'lucide-react';
+import { Upload, Music, Loader2, FolderUp } from 'lucide-react';
 import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
 
@@ -16,9 +16,14 @@ export default function UploadSection({ onUploadComplete }) {
     price: '2.99',
   });
 
-  const handleFileUpload = async (e) => {
-    const files = Array.from(e.target.files);
-    if (files.length === 0) return;
+  const AUDIO_EXT = /\.(mp3|wav|m4a|aac|ogg|oga|flac|mp4)$/i;
+
+  const processFiles = async (fileList) => {
+    const files = Array.from(fileList || []).filter(f => AUDIO_EXT.test(f.name));
+    if (files.length === 0) {
+      toast.error('No audio files found in that selection');
+      return;
+    }
 
     setUploading(true);
     setProgress({ current: 0, total: files.length });
@@ -65,8 +70,13 @@ export default function UploadSection({ onUploadComplete }) {
 
     setUploading(false);
     setProgress({ current: 0, total: 0 });
-    e.target.value = '';
     onUploadComplete();
+  };
+
+  const handleFileUpload = async (e) => {
+    const input = e.target;
+    await processFiles(input.files);
+    input.value = '';
   };
 
   return (
@@ -144,6 +154,21 @@ export default function UploadSection({ onUploadComplete }) {
           className="hidden"
           disabled={uploading}
         />
+        <input
+          id="folder-upload"
+          type="file"
+          multiple
+          webkitdirectory=""
+          directory=""
+          onChange={handleFileUpload}
+          className="hidden"
+          disabled={uploading}
+        />
+        <label htmlFor="folder-upload" className="cursor-pointer block mt-3">
+          <div className="flex items-center justify-center gap-2 text-sm font-medium rounded-md border border-slate-300 bg-white py-2.5 text-[#7a1f30] hover:border-[#7a1f30] hover:bg-slate-50 transition-colors">
+            <FolderUp className="w-4 h-4" /> Or upload an entire folder of MP3s
+          </div>
+        </label>
       </CardContent>
     </Card>
   );

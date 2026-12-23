@@ -1,10 +1,40 @@
 {
   "name": "Purchase",
   "type": "object",
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
   "properties": {
     "track_id": {
       "type": "string",
       "description": "Reference to MusicTrack"
+    },
+    "order_id": {
+      "type": "string",
+      "description": "Square order id for this checkout"
+    },
+    "claim_token": {
+      "type": "string",
+      "description": "Random single-order token used by the success page to look up this order server-side"
     },
     "stripe_session_id": {
       "type": "string",
@@ -21,15 +51,21 @@
     "status": {
       "type": "string",
       "enum": [
+        "pending",
         "completed",
         "refunded",
         "disputed"
       ],
-      "default": "completed"
+      "enumColors": [
+        "yellow",
+        "green",
+        "red",
+        "red"
+      ],
+      "default": "pending"
     }
   },
   "required": [
-    "track_id",
-    "stripe_session_id"
+    "track_id"
   ]
 }

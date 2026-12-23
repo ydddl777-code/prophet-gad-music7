@@ -99,14 +99,27 @@ Deno.serve(async (req) => {
       return Response.json({ received: true });
     }
 
-    // Record the purchase
-    await base44.asServiceRole.entities.Purchase.create({
+    // Record (or confirm) the purchase. Checkout already created a pending record
+    // keyed by the Square order id; this webhook is what marks it paid.
+    const claimToken = order?.metadata?.claim_token || null;
+    const paidFields = {
       track_id: trackId,
+      order_id: orderId,
       stripe_session_id: payment.id,
       customer_email: buyerEmail || '',
       amount_paid: payment.amount_money?.amount || 0,
       status: 'completed',
-    });
+    };
+    if (claimToken) paidFields.claim_token = claimToken;
+
+    const existingPurchases = await base44.asServiceRole.entities.Purchase.filter({ order_id: orderId });
+    if (existingPurchases?.[0]) {
+      await base44.asServiceRole.entities.Purchase.update(existingPurchases[0].id, paidFields);
+      console.log(`Purchase ${existingPurchases[0].id} marked completed for order ${orderId}`);
+    } else {
+      await base44.asServiceRole.entities.Purchase.create(paidFields);
+      console.log(`Purchase created for order ${orderId}`);
+    }
 
     // Send download email if we have a buyer email
     const email = buyerEmail || order?.fulfillments?.[0]?.shipment_details?.recipient?.email_address;

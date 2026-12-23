@@ -1,68 +1,102 @@
-import Stripe from 'npm:stripe@14.0.0';
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.20';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { secrets } from 'base44:runtime';
 
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
+const SQUARE_API_BASE = 'https://connect.squareup.com/v2';
 
-Deno.serve(async (req) => {
+// Server-side check with Square: is this order actually paid?
+async function squareOrderPayment(orderId) {
+  const token = secrets.get('SQUARE_ACCESS_TOKEN');
+  if (!token || !orderId) return null;
   try {
-    const { session_id } = await req.json();
+    const res = await fetch(`${SQUARE_API_BASE}/orders/${encodeURIComponent(orderId)}`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Square-Version': '2024-01-18',
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      console.warn(`Square order lookup failed for ${orderId}: ${res.status}`);
+      return null;
+    }
+    const data = await res.json();
+    const order = data?.order;
+    if (!order) return null;
+    const tenders = Array.isArray(order.tenders) ? order.tenders : [];
+    const paid = order.state === 'COMPLETED' && tenders.length > 0;
+    const amount = tenders.reduce((sum, t) => sum + (t?.amount_money?.amount || 0), 0);
+    return { paid, amount };
+  } catch (err) {
+    console.error('Square order lookup error:', err.message);
+    return null;
+  }
+}
 
-    if (!session_id) {
-      return Response.json({ error: 'Missing session_id' }, { status: 400 });
+export default async function (req) {
+  try {
+    const body = await req.json().catch(() => ({}));
+    const claim = typeof body.claim === 'string' ? body.claim.trim() : '';
+    if (!claim || claim.length < 20) {
+      return Response.json({ error: 'A valid order link is required' }, { status: 400 });
     }
 
-    // Verify the Stripe session is actually paid
-    const session = await stripe.checkout.sessions.retrieve(session_id);
-
-    if (session.payment_status !== 'paid') {
-      console.warn(`Session ${session_id} is not paid (status: ${session.payment_status})`);
-      return Response.json({ error: 'Payment not completed' }, { status: 403 });
-    }
-
-    const trackId = session.metadata?.track_id;
-    if (!trackId) {
-      return Response.json({ error: 'No track associated with this session' }, { status: 400 });
-    }
-
-    // Fetch the track to get its file_url
     const base44 = createClientFromRequest(req);
-    const tracks = await base44.asServiceRole.entities.MusicTrack.filter({ id: trackId }, '-created_date', 1);
-    const track = tracks?.[0];
+
+    // The claim token is a long random value minted at checkout. It is the only
+    // thing the browser can send, so the track always comes from the stored order.
+    const rows = await base44.asServiceRole.entities.Purchase.filter({ claim_token: claim });
+    const purchase = rows?.[0];
+    if (!purchase) {
+      return Response.json({ error: 'We could not find an order for this link' }, { status: 404 });
+    }
+    if (purchase.status === 'refunded' || purchase.status === 'disputed') {
+      return Response.json({ error: 'This order is no longer valid' }, { status: 403 });
+    }
+
+    // Payment must be confirmed by the Square webhook, or verified here directly.
+    if (purchase.status !== 'completed') {
+      const verified = await squareOrderPayment(purchase.order_id);
+      if (!verified?.paid) {
+        return Response.json({ error: 'Payment has not been completed for this order' }, { status: 402 });
+      }
+      await base44.asServiceRole.entities.Purchase.update(purchase.id, {
+        status: 'completed',
+        amount_paid: verified.amount || purchase.amount_paid || 0,
+      });
+      console.log(`Order ${purchase.order_id} confirmed paid via Square order lookup`);
+    }
+
+    const track = await base44.asServiceRole.entities.MusicTrack
+      .get(purchase.track_id)
+      .catch((e) => (e.status === 404 ? null : Promise.reject(e)));
 
     if (!track?.file_url) {
-      return Response.json({ error: 'Track file not found' }, { status: 404 });
+      return Response.json({ error: 'The audio file for this order is unavailable' }, { status: 404 });
     }
 
-    // The file_url is a base44 public file URL — generate a signed version
-    // by calling the CreateFileSignedUrl integration
+    const expiresIn = 900;
     let downloadUrl = track.file_url;
     try {
-      // Extract the file path from the URL to create a signed URL
-      // base44 public file URLs have format: .../files/public/{appId}/{filename}
-      // We use the Core integration to sign it
-      const signedResult = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({
+      const signed = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({
         file_uri: track.file_url,
-        expires_in: 3600, // 1 hour
+        expires_in: expiresIn,
       });
-      if (signedResult?.signed_url) {
-        downloadUrl = signedResult.signed_url;
-      }
+      if (signed?.signed_url) downloadUrl = signed.signed_url;
     } catch (signErr) {
-      console.warn('Could not create signed URL, falling back to direct URL:', signErr.message);
-      // Fall back to direct URL — still gated behind Stripe verification
+      console.warn('Signed URL unavailable, using the paid file link:', signErr.message);
     }
 
-    console.log(`Download link generated for track "${track.title}" (${trackId}), session ${session_id}`);
+    console.log(`Download released for track ${track.id} on verified order ${purchase.order_id}`);
 
     return Response.json({
       download_url: downloadUrl,
       track_title: track.title,
       track_artist: track.artist || 'Prophet Gad',
-      expires_in: 3600,
+      cover_art_url: track.cover_art_url || null,
+      expires_in: expiresIn,
     });
-
   } catch (error) {
     console.error('generateDownloadLink error:', error.message);
     return Response.json({ error: error.message }, { status: 500 });
   }
-});
+}

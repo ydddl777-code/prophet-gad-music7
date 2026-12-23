@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from "@/api/base44Client";
-import { Disc3, LogIn, Download, Trash2 } from 'lucide-react';
+import { Disc3, Download, Trash2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import UploadSection from '../components/music/UploadSection';
 import TrackRow from '../components/music/TrackRow';
@@ -58,15 +58,17 @@ export default function MusicLibrary() {
   const { data: tracks = [], isLoading } = useQuery({
     queryKey: ['music-tracks', sortBy],
     queryFn: () => base44.entities.MusicTrack.list(sortBy, 1000),
+    enabled: isAdmin,
   });
 
   // Subscribe to real-time updates
   useEffect(() => {
+    if (!isAdmin) return;
     const unsubscribe = base44.entities.MusicTrack.subscribe((event) => {
       queryClient.invalidateQueries({ queryKey: ['music-tracks'] });
     });
     return unsubscribe;
-  }, [queryClient]);
+  }, [queryClient, isAdmin]);
 
   const handleUploadComplete = () => {
     queryClient.invalidateQueries({ queryKey: ['music-tracks'] });
@@ -195,7 +197,8 @@ export default function MusicLibrary() {
       {authChecked && isAdmin && <ExtendedPlayStrip />}
 
 
-      {/* Library Header */}
+      {/* Library Header — admin only */}
+      {authChecked && isAdmin && (
       <div id="music-catalog" className="bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
@@ -203,11 +206,6 @@ export default function MusicLibrary() {
               <h2 className="text-2xl font-bold" style={{color: '#8B0000'}}>
                 Prophetic Music Catalog
               </h2>
-              {authChecked && !isAdmin && (
-                <p className="text-slate-600 text-sm mt-1">
-                  The song catalog is being updated. Every song is available on YouTube above.
-                </p>
-              )}
             </div>
             <div className="flex items-center gap-3">
               {authChecked && isAdmin && tracks.filter(t => t.is_dormant).length > 0 && (
@@ -251,16 +249,11 @@ export default function MusicLibrary() {
                   </Button>
                 </>
               )}
-              {!isAdmin && (
-                <Button variant="outline" size="sm" className="gap-2" onClick={() => base44.auth.redirectToLogin()}>
-                  <LogIn className="w-4 h-4" />
-                  Admin Login
-                </Button>
-              )}
             </div>
           </div>
         </div>
       </div>
+      )}
 
       <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
         {/* Upload Section - Admin only */}

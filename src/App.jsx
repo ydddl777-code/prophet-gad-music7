@@ -5,6 +5,7 @@ import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
+import AdminRoute from './components/AdminRoute';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import CoverArtManager from './pages/CoverArtManager';
@@ -64,13 +65,13 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
-      <Route path="/CoverArtManager" element={<LayoutWrapper currentPageName="CoverArtManager"><CoverArtManager /></LayoutWrapper>} />
+      <Route path="/CoverArtManager" element={<AdminRoute><LayoutWrapper currentPageName="CoverArtManager"><CoverArtManager /></LayoutWrapper></AdminRoute>} />
       <Route path="/EbookStore" element={<LayoutWrapper currentPageName="EbookStore"><EbookStore /></LayoutWrapper>} />
-      <Route path="/BookCoversGallery" element={<LayoutWrapper currentPageName="BookCoversGallery"><BookCoversGallery /></LayoutWrapper>} />
+      <Route path="/BookCoversGallery" element={<AdminRoute><LayoutWrapper currentPageName="BookCoversGallery"><BookCoversGallery /></LayoutWrapper></AdminRoute>} />
       <Route path="/ComingSoon" element={<LayoutWrapper currentPageName="ComingSoon"><ComingSoon /></LayoutWrapper>} />
-      <Route path="/AdminImport" element={<AdminImport />} />
-      <Route path="/SongFamilies" element={<LayoutWrapper currentPageName="SongFamilies"><SongFamilies /></LayoutWrapper>} />
-      <Route path="/VideoUploader" element={<VideoUploader />} />
+      <Route path="/AdminImport" element={<AdminRoute><AdminImport /></AdminRoute>} />
+      <Route path="/SongFamilies" element={<AdminRoute><LayoutWrapper currentPageName="SongFamilies"><SongFamilies /></LayoutWrapper></AdminRoute>} />
+      <Route path="/VideoUploader" element={<AdminRoute><VideoUploader /></AdminRoute>} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

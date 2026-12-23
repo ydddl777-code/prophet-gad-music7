@@ -1,67 +1,49 @@
 import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Download, Music2, Loader2, Mail } from 'lucide-react';
+import { CheckCircle2, Download, Music2, Loader2, Mail, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function PurchaseSuccess() {
-  const [status, setStatus] = useState('loading'); // loading | ready | error
+  const [status, setStatus] = useState('loading'); // loading | ready | unverified
+  const [reason, setReason] = useState('');
   const [downloadUrl, setDownloadUrl] = useState(null);
   const [trackTitle, setTrackTitle] = useState('');
   const [trackArtist, setTrackArtist] = useState('');
   const [coverArt, setCoverArt] = useState(null);
   const [downloading, setDownloading] = useState(false);
 
-  const params = new URLSearchParams(window.location.search);
-  const sessionId = params.get('session_id');
-  const trackId = params.get('track_id');
-  const source = params.get('source');
-  const title = params.get('title') || 'Your track';
+  // The only thing this page accepts from the address bar is the order's claim
+  // token. The track, the payment and the file are resolved on the server.
+  const claim = new URLSearchParams(window.location.search).get('claim') || '';
 
   useEffect(() => {
-    if (source === 'square' && trackId) {
-      base44.entities.MusicTrack.filter({ id: trackId }, '-created_date', 1)
-        .then(results => {
-          const track = results?.[0];
-          if (track?.file_url) {
-            setDownloadUrl(track.file_url);
-            setTrackTitle(track.title || title);
-            setTrackArtist(track.artist || 'Prophet Gad');
-            if (track.cover_art_url) setCoverArt(track.cover_art_url);
-            setStatus('ready');
-          } else {
-            setStatus('error');
-          }
-        })
-        .catch(() => setStatus('error'));
+    if (!claim) {
+      setStatus('unverified');
       return;
     }
-
-    if (!sessionId) {
-      setStatus('error');
-      return;
-    }
-
-    // Stripe flow — verify session server-side
-    base44.functions.invoke('generateDownloadLink', { session_id: sessionId })
+    let cancelled = false;
+    base44.functions.invoke('generateDownloadLink', { claim })
       .then(res => {
+        if (cancelled) return;
         if (res.data?.download_url) {
           setDownloadUrl(res.data.download_url);
-          setTrackTitle(res.data.track_title || title);
+          setTrackTitle(res.data.track_title || 'Your track');
           setTrackArtist(res.data.track_artist || 'Prophet Gad');
+          if (res.data.cover_art_url) setCoverArt(res.data.cover_art_url);
           setStatus('ready');
         } else {
-          setStatus('error');
+          setReason(res.data?.error || '');
+          setStatus('unverified');
         }
       })
-      .catch(() => setStatus('error'));
-
-    if (trackId) {
-      base44.entities.MusicTrack.filter({ id: trackId }, '-created_date', 1)
-        .then(results => { if (results?.[0]?.cover_art_url) setCoverArt(results[0].cover_art_url); })
-        .catch(() => {});
-    }
-  }, [sessionId, trackId, source]);
+      .catch(err => {
+        if (cancelled) return;
+        setReason(err?.response?.data?.error || '');
+        setStatus('unverified');
+      });
+    return () => { cancelled = true; };
+  }, [claim]);
 
   const handleDownload = async () => {
     if (!downloadUrl) return;
@@ -78,7 +60,6 @@ export default function PurchaseSuccess() {
       document.body.removeChild(a);
       URL.revokeObjectURL(blobUrl);
     } catch {
-      // fallback: open directly
       window.open(downloadUrl, '_blank');
     } finally {
       setDownloading(false);
@@ -92,19 +73,24 @@ export default function PurchaseSuccess() {
         {status === 'loading' && (
           <>
             <Loader2 className="w-12 h-12 text-amber-500 animate-spin mx-auto mb-4" />
-            <p className="text-slate-600 font-semibold">Verifying payment & preparing your download...</p>
+            <p className="text-slate-600 font-semibold">Verifying your payment with Square...</p>
           </>
         )}
 
-        {status === 'error' && (
+        {status === 'unverified' && (
           <>
-            <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Music2 className="w-10 h-10 text-red-500" />
+            <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
+              <ShieldAlert className="w-10 h-10 text-red-500" />
             </div>
-            <h1 className="text-xl font-bold text-slate-800 mb-2">Something went wrong</h1>
-            <p className="text-slate-500 mb-6">We couldn't verify your purchase. Please contact support with your order details.</p>
-            <Link to="/MusicLibrary">
-              <Button variant="outline" className="w-full">Back to Library</Button>
+            <h1 className="text-xl font-bold text-slate-800 mb-2">We couldn't confirm this order</h1>
+            <p className="text-slate-500 mb-6">
+              {reason || 'This page only releases a song after Square confirms a completed payment for that order.'}
+            </p>
+            <p className="text-slate-500 text-sm mb-6">
+              If you were charged, open the download link in your Square receipt email, or contact support with your order details.
+            </p>
+            <Link to="/">
+              <Button variant="outline" className="w-full">Back to the music library</Button>
             </Link>
           </>
         )}
@@ -129,10 +115,9 @@ export default function PurchaseSuccess() {
               <p className="text-xs text-slate-500 mt-1">Thread Bear Music · Remnant Seed Labs LLC</p>
             </div>
 
-            {/* Email notice */}
             <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-xl p-3 mb-5 text-left">
               <Mail className="w-5 h-5 text-green-500 shrink-0" />
-              <p className="text-xs text-green-700 font-semibold">A download link has been sent to your email by Square.</p>
+              <p className="text-xs text-green-700 font-semibold">A download link has also been sent to your email by Square.</p>
             </div>
 
             <Button
@@ -147,10 +132,10 @@ export default function PurchaseSuccess() {
               )}
             </Button>
 
-            <Link to="/MusicLibrary">
+            <Link to="/">
               <Button variant="outline" className="w-full">
                 <Music2 className="w-4 h-4 mr-2" />
-                Back to Library
+                Back to the music library
               </Button>
             </Link>
           </>

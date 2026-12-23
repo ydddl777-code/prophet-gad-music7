@@ -23,24 +23,28 @@ export default function Playlists() {
   const { data: playlists = [] } = useQuery({
     queryKey: ['playlists'],
     queryFn: () => base44.entities.Playlist.list('-created_date', 1000),
+    enabled: isAdmin,
   });
 
   const { data: tracks = [] } = useQuery({
     queryKey: ['music-tracks'],
     queryFn: () => base44.entities.MusicTrack.list('-created_date', 1000),
+    enabled: isAdmin,
   });
 
   const { data: playlistTracks = [] } = useQuery({
     queryKey: ['playlist-tracks'],
     queryFn: () => base44.entities.PlaylistTrack.list('position', 10000),
+    enabled: isAdmin,
   });
 
   useEffect(() => {
+    if (!isAdmin) return;
     const unsubscribe = base44.entities.Playlist.subscribe(() => {
       queryClient.invalidateQueries({ queryKey: ['playlists'] });
     });
     return unsubscribe;
-  }, [queryClient]);
+  }, [queryClient, isAdmin]);
 
   const handleGenerate = async (data) => {
     try {

@@ -125,10 +125,10 @@ Return a playlist with creative name, description, and track IDs in optimal play
   };
 
   return (
-    <Card className="bg-white border-2 border-[#7a1f30]/30">
+    <Card className="bg-white border-2 border-[#8B0000]/30">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5" style={{color: '#7a1f30'}} />
+          <Sparkles className="w-5 h-5" style={{color: '#8B0000'}} />
           AI Playlist Generator
         </CardTitle>
       </CardHeader>
@@ -226,7 +226,7 @@ Return a playlist with creative name, description, and track IDs in optimal play
         <Button 
           onClick={handleGenerate}
           disabled={generating || !theme.trim()}
-          className="w-full bg-[#7a1f30] hover:bg-[#6a1828]"
+          className="w-full bg-[#8B0000] hover:bg-[#6d0000]"
         >
           {generating ? (
             <>

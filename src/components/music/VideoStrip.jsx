@@ -52,6 +52,7 @@ function VideoPlayer({ track }) {
     <div className="flex flex-col gap-2 group">
       <div
         className="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-200 shadow-lg cursor-pointer bg-black"
+        title={playing ? 'Pause video' : 'Play video'}
         onClick={toggle}
       >
         <video
@@ -75,10 +76,10 @@ function VideoPlayer({ track }) {
 
         {/* Controls */}
         <div className="absolute bottom-2 right-2 flex gap-1.5">
-          <button onClick={toggleMute} className="w-7 h-7 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/80">
+          <button onClick={toggleMute} title={muted ? 'Unmute video' : 'Mute video'} aria-label={muted ? 'Unmute video' : 'Mute video'} className="w-7 h-7 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/80">
             {muted ? <VolumeX className="w-3.5 h-3.5 text-white" /> : <Volume2 className="w-3.5 h-3.5 text-white" />}
           </button>
-          <button onClick={fullscreen} className="w-7 h-7 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/80">
+          <button onClick={fullscreen} title="Full screen video" aria-label="Full screen video" className="w-7 h-7 rounded-full bg-black/60 flex items-center justify-center hover:bg-black/80">
             <Maximize2 className="w-3.5 h-3.5 text-white" />
           </button>
         </div>
@@ -111,11 +112,11 @@ export default function VideoStrip() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-6">
           <div className="inline-flex items-center gap-3 mb-1">
-            <div className="h-px w-16 bg-[#7a1f30]/40" />
-            <span className="text-[0.6rem] tracking-[0.35em] uppercase font-semibold" style={{color: '#7a1f30'}}>Exclusive</span>
-            <div className="h-px w-16 bg-[#7a1f30]/40" />
+            <div className="h-px w-16 bg-[#8B0000]/40" />
+            <span className="text-[0.6rem] tracking-[0.35em] uppercase font-semibold" style={{color: '#8B0000'}}>Exclusive</span>
+            <div className="h-px w-16 bg-[#8B0000]/40" />
           </div>
-          <h2 className="text-2xl font-black tracking-wider" style={{color: '#7a1f30'}}>Extended Play — Full Screen Music Videos</h2>
+          <h2 className="text-2xl font-black tracking-wider" style={{color: '#8B0000'}}>Extended Play — Full Screen Music Videos</h2>
           <p className="text-xs text-slate-600 tracking-widest uppercase mt-1">With Lyrics &mdash; Prophetic Messages in Full Cinematic View</p>
         </div>
 

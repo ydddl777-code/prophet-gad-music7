@@ -5,12 +5,12 @@ export default function WhoIsGadPanel({ onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4" onClick={onClose}>
       <div
-        className="bg-white border border-[#7a1f30]/30 rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl"
+        className="bg-white border border-[#8B0000]/30 rounded-2xl w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200">
-          <h2 className="text-xl font-bold" style={{color: '#7a1f30'}}>Who Is Prophet Gad?</h2>
+          <h2 className="text-xl font-bold" style={{color: '#8B0000'}}>Who Is Prophet Gad?</h2>
           <button onClick={onClose} className="text-slate-500 hover:text-slate-900">
             <X className="w-5 h-5" />
           </button>

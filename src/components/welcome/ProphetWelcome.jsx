@@ -82,21 +82,21 @@ export default function ProphetWelcome({ userName, onDismiss }) {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white border-2 border-[#7a1f30]/40 rounded-2xl max-w-2xl w-full p-8 shadow-2xl relative">
+      <div className="bg-white border-2 border-[#8B0000]/40 rounded-2xl max-w-2xl w-full p-8 shadow-2xl relative">
         <button onClick={handleDismiss} className="absolute top-4 right-4 text-slate-500 hover:text-slate-900">
           <X className="w-6 h-6" />
         </button>
 
         {/* Prophet Image */}
         <div className="flex flex-col items-center mb-6">
-          <div className="w-32 h-32 rounded-full overflow-hidden border-4 mb-4" style={{borderColor: '#7a1f30'}}>
+          <div className="w-32 h-32 rounded-full overflow-hidden border-4 mb-4" style={{borderColor: '#8B0000'}}>
             <img
               src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698ae99a8f13115b248081e9/ec0f6728a_ProphetGadinblacksuitUpscale.jpg"
               alt="Prophet Gad"
               className="w-full h-full object-cover"
             />
           </div>
-          <h2 className="text-2xl font-bold mb-1" style={{color: '#7a1f30'}}>Welcome, {userName}</h2>
+          <h2 className="text-2xl font-bold mb-1" style={{color: '#8B0000'}}>Welcome, {userName}</h2>
           <p className="text-slate-600 text-sm">A Personal Greeting from Prophet Gad</p>
         </div>
 
@@ -104,7 +104,7 @@ export default function ProphetWelcome({ userName, onDismiss }) {
         {!audioError && (
           <div className="flex items-center justify-center gap-3 mb-5">
             {isLoading ? (
-              <div className="flex items-center gap-2 text-sm" style={{color: '#7a1f30'}}>
+              <div className="flex items-center gap-2 text-sm" style={{color: '#8B0000'}}>
                 <Loader2 className="w-4 h-4 animate-spin" />
                 Preparing voice message...
               </div>
@@ -112,7 +112,7 @@ export default function ProphetWelcome({ userName, onDismiss }) {
               <button
                 onClick={toggleAudio}
                 className="flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all"
-                style={{backgroundColor: 'rgba(122,31,48,0.1)', border: '1px solid rgba(122,31,48,0.5)', color: '#7a1f30'}}
+                style={{backgroundColor: 'rgba(122,31,48,0.1)', border: '1px solid rgba(122,31,48,0.5)', color: '#8B0000'}}
               >
                 {isPlaying ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 {isPlaying ? 'Pause Voice Message' : 'Play Voice Message'}
@@ -122,7 +122,7 @@ export default function ProphetWelcome({ userName, onDismiss }) {
               <div className="flex gap-1 items-end h-5">
                 {[...Array(5)].map((_, i) => (
                   <div key={i} className="w-1 rounded-full animate-pulse"
-                    style={{ height: `${10 + i * 3}px`, animationDelay: `${i * 0.1}s`, backgroundColor: '#7a1f30' }} />
+                    style={{ height: `${10 + i * 3}px`, animationDelay: `${i * 0.1}s`, backgroundColor: '#8B0000' }} />
                 ))}
               </div>
             )}
@@ -131,14 +131,14 @@ export default function ProphetWelcome({ userName, onDismiss }) {
 
         {/* Written Message */}
         <div className="text-slate-700 text-sm leading-relaxed space-y-3 mb-6">
-          <p className="font-semibold" style={{color: '#7a1f30'}}>Welcome, {userName},</p>
+          <p className="font-semibold" style={{color: '#8B0000'}}>Welcome, {userName},</p>
           <p>
             The songs you are about to hear are not entertainment — they are oracles. Prophecies set to rhythm. Urgent voices for these last days.
           </p>
           <p>
             May the Most High open your eyes and ears as you listen.
           </p>
-          <p className="font-semibold" style={{color: '#7a1f30'}}>
+          <p className="font-semibold" style={{color: '#8B0000'}}>
             Be faithful. Be watchful. Stay the course. The door of mercy is still open — but time is short.
           </p>
           <p className="text-slate-600 italic">Walk in the light. — Prophet Gad</p>
@@ -147,7 +147,7 @@ export default function ProphetWelcome({ userName, onDismiss }) {
           </p>
         </div>
 
-        <Button onClick={handleDismiss} variant="outline" className="w-full" style={{borderColor: 'rgba(122,31,48,0.5)', color: '#7a1f30'}}>
+        <Button onClick={handleDismiss} variant="outline" className="w-full" style={{borderColor: 'rgba(122,31,48,0.5)', color: '#8B0000'}}>
           Continue to Music Library
         </Button>
       </div>

@@ -5,6 +5,7 @@ import { ListMusic } from 'lucide-react';
 import { PlayerProvider, usePlayer } from './components/music/PlayerContext';
 import MusicPlayer from './components/music/MusicPlayer';
 import NavArrow from './components/NavArrow';
+import Footer from './components/Footer';
 
 function LayoutContent({ children, currentPageName }) {
   const { currentTrack } = usePlayer();
@@ -30,12 +31,12 @@ function LayoutContent({ children, currentPageName }) {
               
               {/* Center Title - Takes full width */}
               <div className="flex flex-col leading-tight flex-1 text-center">
-                <span className="font-black tracking-tight text-2xl" style={{color: '#7a1f30'}}>
+                <span className="font-black tracking-tight text-2xl" style={{color: '#8B0000'}}>
                   Prophet Gad Music Catalog
                 </span>
-                <span className="text-[0.5rem] font-bold tracking-widest uppercase text-white px-2 py-0.5 rounded-full self-center" style={{backgroundColor: '#7a1f30'}}>BETA</span>
-                <span className="text-[0.5rem] tracking-[0.2em] uppercase text-slate-500 mt-0.5">
-                  Thread Bear Music &mdash; Remnant Seed LLC
+                <span className="text-[0.6rem] font-bold tracking-widest uppercase text-white px-2 py-0.5 rounded-full self-center border" style={{backgroundColor: '#8B0000', borderColor: '#C9A84C'}}>BETA</span>
+                <span className="text-[0.6rem] tracking-[0.2em] uppercase text-slate-500 mt-0.5">
+                  Thread Bear Music &mdash; Remnant Seed Labs LLC
                 </span>
               </div>
 
@@ -46,13 +47,30 @@ function LayoutContent({ children, currentPageName }) {
                 className="w-20 h-20 object-contain"
               />
             </div>
+          </div>
 
-
+          {/* Main navigation — full labels for clarity */}
+          <div className="flex items-center justify-center gap-2 sm:gap-4 pb-3 flex-wrap">
+            {[
+              { path: '/', label: 'Music Library' },
+              { path: '/EbookStore', label: 'E-Books' },
+              { path: '/Playlists', label: 'Playlists' },
+            ].map(item => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="px-4 py-2 rounded-full border text-sm font-semibold transition-colors"
+                style={{ borderColor: '#8B0000', color: '#8B0000' }}
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       </nav>
 
       <main className={currentTrack ? 'pb-24' : ''}>{children}</main>
+      <Footer />
       <NavArrow />
       <MusicPlayer />
     </div>

@@ -16,11 +16,11 @@ export default function ComingSoon() {
       </div>
 
       {/* Overlay notice */}
-      <div className="relative z-10 border border-[#7a1f30]/40 bg-white rounded-xl px-10 py-8 text-center max-w-sm w-full shadow-2xl">
-        <div className="text-[0.6rem] tracking-[0.35em] uppercase mb-2" style={{color: '#7a1f30'}}>Post Production</div>
-        <h2 className="text-2xl font-black mb-1" style={{ color: '#7a1f30' }}>Available Soon</h2>
+      <div className="relative z-10 border border-[#8B0000]/40 bg-white rounded-xl px-10 py-8 text-center max-w-sm w-full shadow-2xl">
+        <div className="text-[0.6rem] tracking-[0.35em] uppercase mb-2" style={{color: '#8B0000'}}>Post Production</div>
+        <h2 className="text-2xl font-black mb-1" style={{ color: '#8B0000' }}>Available Soon</h2>
         <p className="text-slate-600 text-sm mt-3 mb-6">This e-book is in its final stage of review. The checkout will be active upon release.</p>
-        <Link to="/" className="text-xs tracking-widest uppercase hover:opacity-80" style={{color: '#7a1f30'}}>
+        <Link to="/" className="text-xs tracking-widest uppercase hover:opacity-80" style={{color: '#8B0000'}}>
           ← Back to Library
         </Link>
       </div>

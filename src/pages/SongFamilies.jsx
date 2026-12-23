@@ -74,7 +74,7 @@ export default function SongFamilies() {
     <div className="min-h-screen bg-white text-slate-900 px-4 py-8">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold" style={{color: '#7a1f30'}}>Song Families</h1>
+          <h1 className="text-3xl font-bold" style={{color: '#8B0000'}}>Song Families</h1>
           <p className="text-slate-600 mt-1 text-sm">Grouped by genesis date — rate versions and crown the best one for YouTube.</p>
           <p className="text-slate-600 text-xs mt-1">{families.length} families · {tracks.filter(t => t.composition_date && !t.is_dormant).length} songs mapped</p>
         </div>
@@ -108,7 +108,7 @@ export default function SongFamilies() {
                     </div>
                     <div className="flex items-center gap-3">
                       {bestVersion && (
-                        <span className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full" style={{color: '#7a1f30', backgroundColor: 'rgba(122,31,48,0.1)', border: '1px solid rgba(122,31,48,0.4)'}}>
+                        <span className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full" style={{color: '#8B0000', backgroundColor: 'rgba(122,31,48,0.1)', border: '1px solid rgba(122,31,48,0.4)'}}>
                           <Crown className="w-3 h-3" /> {bestVersion.title}
                         </span>
                       )}
@@ -121,21 +121,21 @@ export default function SongFamilies() {
                       {sorted.map(track => {
                         const isPlaying = player?.currentTrack?.id === track.id && player?.isPlaying;
                         return (
-                          <div key={track.id} className={`flex items-center gap-4 px-5 py-3 ${track.is_best_version ? 'bg-[#7a1f30]/5' : 'bg-white hover:bg-slate-50'} transition-colors`}>
+                          <div key={track.id} className={`flex items-center gap-4 px-5 py-3 ${track.is_best_version ? 'bg-[#8B0000]/5' : 'bg-white hover:bg-slate-50'} transition-colors`}>
                             {/* Play button */}
                             <button
                               onClick={() => handlePlay(track, familyTracks)}
                               disabled={!track.file_url}
                               className="w-8 h-8 rounded-full flex items-center justify-center bg-slate-100 hover:bg-slate-200 disabled:opacity-30 flex-shrink-0"
                             >
-                              {isPlaying ? <Pause className="w-3.5 h-3.5" style={{color: '#7a1f30'}} /> : <Play className="w-3.5 h-3.5 text-slate-700 ml-0.5" />}
+                              {isPlaying ? <Pause className="w-3.5 h-3.5" style={{color: '#8B0000'}} /> : <Play className="w-3.5 h-3.5 text-slate-700 ml-0.5" />}
                             </button>
 
                             {/* Track info */}
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                {track.is_best_version && <Crown className="w-3.5 h-3.5 flex-shrink-0" style={{color: '#7a1f30'}} />}
-                                <span className={`font-semibold text-sm truncate ${track.is_best_version ? 'text-[#7a1f30]' : 'text-slate-900'}`}>{track.title}</span>
+                                {track.is_best_version && <Crown className="w-3.5 h-3.5 flex-shrink-0" style={{color: '#8B0000'}} />}
+                                <span className={`font-semibold text-sm truncate ${track.is_best_version ? 'text-[#8B0000]' : 'text-slate-900'}`}>{track.title}</span>
                                 {track.language && <span className="text-xs text-slate-500">{track.language}</span>}
                                 {track.rhythm_style && <span className="text-xs text-slate-600">· {track.rhythm_style}</span>}
                                 {track.duration && <span className="text-xs font-mono text-slate-600">{track.duration}</span>}
@@ -148,7 +148,7 @@ export default function SongFamilies() {
                                 <button
                                   key={n}
                                   onClick={() => setRating(track, n)}
-                                  className={`w-4 h-4 transition-colors ${(track.rating || 0) >= n ? 'text-[#7a1f30]' : 'text-slate-300 hover:text-slate-400'}`}
+                                  className={`w-4 h-4 transition-colors ${(track.rating || 0) >= n ? 'text-[#8B0000]' : 'text-slate-300 hover:text-slate-400'}`}
                                 >
                                   <Star className="w-3.5 h-3.5 fill-current" />
                                 </button>
@@ -161,7 +161,7 @@ export default function SongFamilies() {
                               size="sm"
                               variant="ghost"
                               onClick={() => setBestVersion(track, familyTracks)}
-                              className={`flex-shrink-0 h-7 px-2 text-xs gap-1 ${track.is_best_version ? 'text-[#7a1f30] bg-[#7a1f30]/10' : 'text-slate-500 hover:text-[#7a1f30]'}`}
+                              className={`flex-shrink-0 h-7 px-2 text-xs gap-1 ${track.is_best_version ? 'text-[#8B0000] bg-[#8B0000]/10' : 'text-slate-500 hover:text-[#8B0000]'}`}
                               title="Mark as best version"
                             >
                               <Crown className="w-3 h-3" />

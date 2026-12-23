@@ -1,7 +1,29 @@
 {
   "name": "EmailSubscriber",
   "type": "object",
+  "rls": {
+    "create": {},
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
   "properties": {
+    "name": {
+      "type": "string",
+      "description": "Subscriber's first name"
+    },
     "email": {
       "type": "string",
       "description": "Subscriber email address"
@@ -9,7 +31,7 @@
     "source": {
       "type": "string",
       "description": "Where they signed up from",
-      "default": "popup"
+      "default": "footer"
     }
   },
   "required": [

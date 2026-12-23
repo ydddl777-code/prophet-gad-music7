@@ -138,7 +138,7 @@ export default function EbookStore() {
         <div className="flex flex-col items-center mb-6">
           {/* Author photo */}
           <div className="flex flex-col items-center mb-4">
-            <div className="w-[90px] h-[120px] rounded-lg overflow-hidden border border-[#7a1f30]/30 shadow-lg">
+            <div className="w-[90px] h-[120px] rounded-lg overflow-hidden border border-[#8B0000]/30 shadow-lg">
               <img
                 src="https://media.base44.com/images/public/698ae99a8f13115b248081e9/4ce5d0e0a_prophet-suit.jpg"
                 alt="Author"
@@ -149,7 +149,7 @@ export default function EbookStore() {
           </div>
 
           <div className="text-center mb-4">
-            <h2 className="text-xl font-black tracking-wider" style={{color: '#7a1f30'}}>Remnant Warning E-Books</h2>
+            <h2 className="text-xl font-black tracking-wider" style={{color: '#8B0000'}}>Remnant Warning E-Books</h2>
             <p className="text-xs text-slate-600 tracking-wider uppercase">Instant Download</p>
           </div>
 
@@ -168,7 +168,7 @@ export default function EbookStore() {
         <div className="border-t border-slate-200 pt-6">
 
           <div className="mb-3 flex items-center justify-center gap-3">
-            <span className="text-[0.6rem] tracking-[0.25em] uppercase font-bold px-2 py-0.5 rounded-full" style={{color: '#7a1f30', backgroundColor: 'rgba(122,31,48,0.1)', border: '1px solid rgba(122,31,48,0.4)'}}>Free Downloads</span>
+            <span className="text-[0.6rem] tracking-[0.25em] uppercase font-bold px-2 py-0.5 rounded-full" style={{color: '#8B0000', backgroundColor: 'rgba(122,31,48,0.1)', border: '1px solid rgba(122,31,48,0.4)'}}>Free Downloads</span>
             <span className="text-xs text-slate-500">No purchase required</span>
           </div>
           <div className="flex flex-wrap justify-center gap-4 px-8">

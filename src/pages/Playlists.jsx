@@ -67,7 +67,7 @@ export default function Playlists() {
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-6 py-8">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{backgroundColor: '#7a1f30'}}>
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{backgroundColor: '#8B0000'}}>
               <ListMusic className="w-7 h-7 text-white" />
             </div>
             <div>

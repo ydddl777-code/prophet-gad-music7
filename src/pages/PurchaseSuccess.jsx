@@ -126,7 +126,7 @@ export default function PurchaseSuccess() {
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4 text-left">
               <p className="text-xs text-amber-700 font-semibold uppercase tracking-wider mb-1">Artist</p>
               <p className="font-semibold text-slate-800">{trackArtist}</p>
-              <p className="text-xs text-slate-500 mt-1">Thread Bear Music · Remnant Seed LLC</p>
+              <p className="text-xs text-slate-500 mt-1">Thread Bear Music · Remnant Seed Labs LLC</p>
             </div>
 
             {/* Email notice */}
@@ -138,7 +138,7 @@ export default function PurchaseSuccess() {
             <Button
               onClick={handleDownload}
               disabled={downloading}
-              className="w-full bg-[#7a1f30] hover:bg-[#6a1828] text-white font-semibold py-3 mb-3"
+              className="w-full bg-[#8B0000] hover:bg-[#6d0000] text-white font-semibold py-3 mb-3"
             >
               {downloading ? (
                 <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Downloading...</>

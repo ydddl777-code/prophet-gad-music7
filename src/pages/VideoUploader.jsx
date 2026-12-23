@@ -49,7 +49,7 @@ export default function VideoUploader() {
   return (
     <div className="min-h-screen bg-white p-6 text-slate-900">
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-2xl font-black mb-1" style={{color: '#7a1f30'}}>Video Uploader</h1>
+        <h1 className="text-2xl font-black mb-1" style={{color: '#8B0000'}}>Video Uploader</h1>
         <p className="text-slate-600 text-sm mb-6">
           Upload MP4 videos for Extended Play tracks (tracks marked as free listen).
           Each video replaces the audio file URL for that track.
@@ -91,7 +91,7 @@ export default function VideoUploader() {
               <label className={`cursor-pointer flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-full border transition-colors
                 ${uploading === track.id
                   ? 'bg-slate-200 border-slate-300 text-slate-500 cursor-not-allowed'
-                  : 'bg-[#7a1f30]/10 border-[#7a1f30]/40 text-[#7a1f30] hover:bg-[#7a1f30]/20'
+                  : 'bg-[#8B0000]/10 border-[#8B0000]/40 text-[#8B0000] hover:bg-[#8B0000]/20'
                 }`}>
                 {uploading === track.id ? (
                   <span className="animate-pulse">Uploading...</span>

@@ -54,14 +54,14 @@ export default function AdminImport() {
   return (
     <div className="min-h-screen bg-white text-slate-900 p-8">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-2xl font-bold mb-2" style={{color: '#7a1f30'}}>Supabase Catalog Import</h1>
+        <h1 className="text-2xl font-bold mb-2" style={{color: '#8B0000'}}>Supabase Catalog Import</h1>
         <p className="text-slate-600 mb-6 text-sm">Imports all Prophet Gad tracks from Supabase into the music library. Run once.</p>
 
         <div className="flex gap-3 items-center mb-6">
           <Button
             onClick={() => runImport(0)}
             disabled={running}
-            className="bg-[#7a1f30] hover:bg-[#6a1828] text-white font-bold px-8 py-3 rounded-lg"
+            className="bg-[#8B0000] hover:bg-[#6d0000] text-white font-bold px-8 py-3 rounded-lg"
           >
             {running ? '⏳ Importing...' : '🚀 Start Full Import'}
           </Button>
@@ -72,7 +72,7 @@ export default function AdminImport() {
             }}
             disabled={running}
             variant="outline"
-            className="border-[#7a1f30] text-[#7a1f30] px-6 py-3 rounded-lg"
+            className="border-[#8B0000] text-[#8B0000] px-6 py-3 rounded-lg"
           >
             ↩️ Resume from offset
           </Button>

@@ -9,7 +9,6 @@ import FilterBar from '../components/music/FilterBar';
 import ProphetHeroBanner from '../components/music/ProphetHeroBanner';
 import ExtendedPlayStrip from '../components/music/ExtendedPlayStrip';
 import ProphetWelcome from '../components/welcome/ProphetWelcome.jsx';
-import EmailCapturePopup from '../components/welcome/EmailCapturePopup.jsx';
 
 import { usePlayer } from '../components/music/PlayerContext';
 
@@ -147,7 +146,7 @@ export default function MusicLibrary() {
       <div className="mb-10">
         {/* Section Header */}
         <div className="mb-3 text-center">
-          <span className="text-lg font-bold" style={{color: '#7a1f30'}}>{icon} {title}</span>
+          <span className="text-lg font-bold" style={{color: '#8B0000'}}>{icon} {title}</span>
           <p className="text-slate-600 text-xs italic mt-1">{subtitle}</p>
         </div>
 
@@ -170,7 +169,7 @@ export default function MusicLibrary() {
         <div className="fixed bottom-4 left-4 z-50">
           <button
             onClick={() => document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' })}
-            className="bg-white hover:bg-slate-100 border border-[#7a1f30]/40 text-[#7a1f30] hover:text-[#6a1828] text-xs px-3 py-1.5 rounded-full backdrop-blur-sm transition-colors shadow-sm"
+            className="bg-white hover:bg-slate-100 border border-[#8B0000]/40 text-[#8B0000] hover:text-[#6d0000] text-xs px-3 py-1.5 rounded-full backdrop-blur-sm transition-colors shadow-sm"
           >
             ⚙ Admin
           </button>
@@ -197,7 +196,7 @@ export default function MusicLibrary() {
         <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h2 className="text-2xl font-bold" style={{color: '#7a1f30'}}>
+              <h2 className="text-2xl font-bold" style={{color: '#8B0000'}}>
                 Prophetic Music Catalog
               </h2>
             </div>
@@ -211,21 +210,21 @@ export default function MusicLibrary() {
                 <>
                   <Button
                     variant="outline" size="sm"
-                    className="gap-2 border-[#7a1f30] text-[#7a1f30] hover:bg-[#7a1f30]/10"
+                    className="gap-2 border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000]/10"
                     onClick={() => window.location.href = '/SongFamilies'}
                   >
                     👨‍👩‍👧‍👦 Song Families
                   </Button>
                   <Button
                     variant="outline" size="sm"
-                    className="gap-2 border-[#7a1f30] text-[#7a1f30] hover:bg-[#7a1f30]/10"
+                    className="gap-2 border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000]/10"
                     onClick={() => window.location.href = '/AdminImport'}
                   >
                     🚀 Import from Supabase
                   </Button>
                   <Button
                     variant="outline" size="sm"
-                    className="gap-2 border-[#7a1f30] text-[#7a1f30] hover:bg-[#7a1f30]/10"
+                    className="gap-2 border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000]/10"
                     onClick={async () => {
                       if (!confirm('Mark all image-only placeholder records as dormant?')) return;
                       try {
@@ -291,7 +290,7 @@ export default function MusicLibrary() {
         {/* Tracks Display */}
         {isLoading ? (
           <div className="text-center py-12">
-            <div className="w-12 h-12 border-4 border-[#7a1f30] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <div className="w-12 h-12 border-4 border-[#8B0000] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
             <p className="text-slate-400">Loading your library...</p>
           </div>
         ) : filteredTracks.length === 0 ? (

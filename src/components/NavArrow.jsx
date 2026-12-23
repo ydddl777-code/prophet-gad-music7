@@ -19,7 +19,7 @@ export default function NavArrow() {
       aria-label="Back to top"
       title="Back to top"
       className="fixed bottom-24 right-4 z-40 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110"
-      style={{ backgroundColor: '#059669' }}
+      style={{ backgroundColor: '#8B0000' }}
     >
       <ArrowUp className="w-6 h-6 text-white" />
     </button>

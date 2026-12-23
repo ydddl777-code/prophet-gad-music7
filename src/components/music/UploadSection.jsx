@@ -151,7 +151,7 @@ export default function UploadSection({ onUploadComplete }) {
     <Card className="border border-slate-200 bg-white">
       <CardContent className="p-6">
         <h3 className="text-slate-900 font-semibold mb-4 flex items-center gap-2">
-          <Upload className="w-4 h-4" style={{color: '#7a1f30'}} /> Upload New Tracks
+          <Upload className="w-4 h-4" style={{color: '#8B0000'}} /> Upload New Tracks
         </h3>
 
         {/* Default settings */}
@@ -201,16 +201,16 @@ export default function UploadSection({ onUploadComplete }) {
             onDragLeave={e => { e.preventDefault(); setIsDragging(false); }}
             onDrop={handleDrop}
             className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${
-              isDragging ? 'border-[#7a1f30] bg-rose-50' : 'border-slate-300 hover:border-[#7a1f30]'
+              isDragging ? 'border-[#8B0000] bg-rose-50' : 'border-slate-300 hover:border-[#8B0000]'
             }`}
           >
             {uploading ? (
               <div className="flex flex-col items-center gap-2">
-                <Loader2 className="w-8 h-8 animate-spin" style={{color: '#7a1f30'}} />
+                <Loader2 className="w-8 h-8 animate-spin" style={{color: '#8B0000'}} />
                 <p className="text-slate-700 text-sm">Uploading {progress.current} of {progress.total}...</p>
                 <p className="text-slate-500 text-xs">Keep this tab open until it finishes</p>
                 <div className="w-48 h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div className="h-full transition-all" style={{ width: `${(progress.current / progress.total) * 100}%`, backgroundColor: '#7a1f30' }} />
+                  <div className="h-full transition-all" style={{ width: `${(progress.current / progress.total) * 100}%`, backgroundColor: '#8B0000' }} />
                 </div>
               </div>
             ) : (
@@ -244,7 +244,7 @@ export default function UploadSection({ onUploadComplete }) {
           disabled={uploading}
         />
         <label htmlFor="folder-upload" className="cursor-pointer block mt-3">
-          <div className="flex items-center justify-center gap-2 text-sm font-medium rounded-md border border-slate-300 bg-white py-2.5 text-[#7a1f30] hover:border-[#7a1f30] hover:bg-slate-50 transition-colors">
+          <div className="flex items-center justify-center gap-2 text-sm font-medium rounded-md border border-slate-300 bg-white py-2.5 text-[#8B0000] hover:border-[#8B0000] hover:bg-slate-50 transition-colors">
             <FolderUp className="w-4 h-4" /> Or upload an entire folder of MP3s
           </div>
         </label>

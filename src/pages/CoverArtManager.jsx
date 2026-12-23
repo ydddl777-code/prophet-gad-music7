@@ -333,7 +333,7 @@ export default function CoverArtManager() {
   return (
     <div className="min-h-screen bg-white text-slate-900 p-4">
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-2xl font-bold mb-6" style={{color: '#7a1f30'}}>Cover Art Manager</h1>
+        <h1 className="text-2xl font-bold mb-6" style={{color: '#8B0000'}}>Cover Art Manager</h1>
 
         <div className="flex gap-4 h-[calc(100vh-120px)]">
           {/* LEFT: Track List */}
@@ -354,7 +354,7 @@ export default function CoverArtManager() {
                 <button
                   key={track.id}
                   onClick={() => setSelectedTrack(track)}
-                  className={`w-full flex items-center gap-2 p-2.5 text-left hover:bg-slate-50 transition-colors border-b border-slate-100 ${selectedTrack?.id === track.id ? 'bg-[#7a1f30]/10 border-l-2 border-l-[#7a1f30]' : ''}`}
+                  className={`w-full flex items-center gap-2 p-2.5 text-left hover:bg-slate-50 transition-colors border-b border-slate-100 ${selectedTrack?.id === track.id ? 'bg-[#8B0000]/10 border-l-2 border-l-[#8B0000]' : ''}`}
                 >
                   {track.cover_art_url ? (
                     <img src={track.cover_art_url} alt="" className="w-10 h-10 rounded object-cover shrink-0" onError={e => e.target.style.display='none'} />
@@ -375,12 +375,12 @@ export default function CoverArtManager() {
           <div className="flex-1 flex flex-col overflow-hidden">
             {/* Selected track header */}
             {selectedTrack ? (
-              <div className="bg-white rounded-xl p-3 mb-3 border border-[#7a1f30]/30 flex items-center gap-3">
+              <div className="bg-white rounded-xl p-3 mb-3 border border-[#8B0000]/30 flex items-center gap-3">
                 {selectedTrack.cover_art_url && (
                   <img src={selectedTrack.cover_art_url} alt="" className="w-14 h-14 rounded object-cover" onError={e => e.target.style.display='none'} />
                 )}
                 <div>
-                  <p className="font-bold" style={{color: '#7a1f30'}}>{selectedTrack.title}</p>
+                  <p className="font-bold" style={{color: '#8B0000'}}>{selectedTrack.title}</p>
                   <p className="text-slate-600 text-sm">Click any image below to assign as cover art</p>
                 </div>
                 {savedMsg && <span className="ml-auto text-green-400 font-bold text-sm">{savedMsg}</span>}
@@ -413,7 +413,7 @@ export default function CoverArtManager() {
                       onClick={() => assignCover(url)}
                       disabled={!selectedTrack || saving}
                       className={`relative aspect-square rounded-lg overflow-hidden group border-2 transition-all ${
-                        isCurrent ? 'border-[#7a1f30] ring-2 ring-[#7a1f30]/50' : 'border-transparent hover:border-[#7a1f30]/50'
+                        isCurrent ? 'border-[#8B0000] ring-2 ring-[#8B0000]/50' : 'border-transparent hover:border-[#8B0000]/50'
                       } ${!selectedTrack ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                     >
                       <img
@@ -423,8 +423,8 @@ export default function CoverArtManager() {
                         loading="lazy"
                       />
                       {isCurrent && (
-                        <div className="absolute inset-0 bg-[#7a1f30]/20 flex items-center justify-center">
-                          <Check className="w-6 h-6" style={{color: '#7a1f30'}} />
+                        <div className="absolute inset-0 bg-[#8B0000]/20 flex items-center justify-center">
+                          <Check className="w-6 h-6" style={{color: '#8B0000'}} />
                         </div>
                       )}
                     </button>

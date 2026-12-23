@@ -33,11 +33,11 @@ export default function ExtendedPlayStrip() {
       {/* Header */}
       <div className="text-center mb-6">
         <div className="inline-flex items-center gap-3 mb-1">
-          <div className="h-px w-12 bg-[#7a1f30]/40" />
-          <span className="text-[0.6rem] tracking-[0.35em] uppercase font-semibold" style={{color: '#7a1f30'}}>New Releases</span>
-          <div className="h-px w-12 bg-[#7a1f30]/40" />
+          <div className="h-px w-12 bg-[#8B0000]/40" />
+          <span className="text-[0.6rem] tracking-[0.35em] uppercase font-semibold" style={{color: '#8B0000'}}>New Releases</span>
+          <div className="h-px w-12 bg-[#8B0000]/40" />
         </div>
-        <h2 className="text-xl font-black tracking-wider" style={{color: '#7a1f30'}}>Extended Play Channel</h2>
+        <h2 className="text-xl font-black tracking-wider" style={{color: '#8B0000'}}>Extended Play Channel</h2>
       </div>
 
       {/* Horizontal Scrollable Track Strip */}
@@ -63,7 +63,7 @@ export default function ExtendedPlayStrip() {
                 ) : track.cover_art_url ? (
                   <img src={track.cover_art_url} alt={track.title} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full bg-[#7a1f30] flex items-center justify-center">
+                  <div className="w-full h-full bg-[#8B0000] flex items-center justify-center">
                     <span className="text-4xl">🎵</span>
                   </div>
                 )}
@@ -92,8 +92,8 @@ export default function ExtendedPlayStrip() {
                 {isActive && (
                   <div className="absolute bottom-1 left-0 right-0 flex justify-center gap-0.5">
                     {[1,2,3].map(i => (
-                      <div key={i} className={`w-0.5 rounded-full ${isPlaying ? 'animate-bounce' : ''}`} style={{backgroundColor: '#7a1f30'}}
-                        style={{ height: '8px', animationDelay: `${i * 0.1}s` }} />
+                      <div key={i} className={`w-0.5 rounded-full ${isPlaying ? 'animate-bounce' : ''}`}
+                        style={{ backgroundColor: '#8B0000', height: '8px', animationDelay: `${i * 0.1}s` }} />
                     ))}
                   </div>
                 )}
@@ -101,7 +101,7 @@ export default function ExtendedPlayStrip() {
 
               {/* Track Info */}
               <div className="text-center w-full px-1">
-                <p className={`text-xs font-semibold leading-tight line-clamp-2 ${isActive ? 'text-[#7a1f30]' : 'text-slate-800'}`}>
+                <p className={`text-xs font-semibold leading-tight line-clamp-2 ${isActive ? 'text-[#8B0000]' : 'text-slate-800'}`}>
                   {track.title}
                 </p>
                 <p className="text-[0.6rem] text-slate-600 mt-0.5 truncate">Prophet Gad</p>
@@ -123,7 +123,7 @@ export default function ExtendedPlayStrip() {
                     if (res.data?.url) window.location.href = res.data.url;
                   } catch (e) { alert('Purchase failed'); }
                 }}
-                className="flex items-center gap-1 text-[0.5rem] tracking-[0.15em] uppercase bg-[#7a1f30] hover:bg-[#6a1828] border border-[#6a1828] text-white px-2 py-0.5 rounded-full transition-colors"
+                className="flex items-center gap-1 text-[0.5rem] tracking-[0.15em] uppercase bg-[#8B0000] hover:bg-[#6d0000] border border-[#6d0000] text-white px-2 py-0.5 rounded-full transition-colors"
               >
                 <ShoppingCart className="w-2.5 h-2.5" />
                 Buy Full Song

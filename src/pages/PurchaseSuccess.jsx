@@ -86,7 +86,7 @@ export default function PurchaseSuccess() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-red-50 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-white flex items-center justify-center p-6">
       <div className="bg-white rounded-2xl shadow-xl p-10 max-w-md w-full text-center">
 
         {status === 'loading' && (

@@ -5,10 +5,20 @@ import { ListMusic } from 'lucide-react';
 import PlaylistGenerator from '../components/playlist/PlaylistGenerator';
 import PlaylistCard from '../components/playlist/PlaylistCard';
 import PlaylistDetailView from '../components/playlist/PlaylistDetailView';
+import { Link } from 'react-router-dom';
 
 export default function Playlists() {
   const [selectedPlaylist, setSelectedPlaylist] = useState(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
   const queryClient = useQueryClient();
+
+  useEffect(() => {
+    base44.auth.me()
+      .then(user => setIsAdmin(user?.role === 'admin'))
+      .catch(() => setIsAdmin(false))
+      .finally(() => setAuthChecked(true));
+  }, []);
 
   const { data: playlists = [] } = useQuery({
     queryKey: ['playlists'],
@@ -63,7 +73,7 @@ export default function Playlists() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-white">
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-6 py-8">
           <div className="flex items-center gap-3">
@@ -78,6 +88,20 @@ export default function Playlists() {
         </div>
       </div>
 
+      {!authChecked ? null : !isAdmin ? (
+        <div className="max-w-3xl mx-auto px-6 py-14 text-center">
+          <h2 className="text-2xl font-black" style={{ color: '#8B0000' }}>Song Playlists</h2>
+          <div className="w-24 h-px mx-auto my-4" style={{ backgroundColor: '#C9A84C' }} />
+          <p className="text-slate-600">Our curated song playlists are being prepared. Until then, every song is available on YouTube.</p>
+          <Link
+            to="/"
+            className="inline-block mt-6 px-6 py-3 rounded-full font-bold text-white border-2"
+            style={{ backgroundColor: '#8B0000', borderColor: '#C9A84C' }}
+          >
+            Listen on YouTube
+          </Link>
+        </div>
+      ) : (
       <div className="max-w-7xl mx-auto px-6 py-8 space-y-8">
         <PlaylistGenerator tracks={tracks} onGenerate={handleGenerate} />
 
@@ -105,6 +129,7 @@ export default function Playlists() {
           </div>
         )}
       </div>
+      )}
 
       {selectedPlaylist && (
         <PlaylistDetailView

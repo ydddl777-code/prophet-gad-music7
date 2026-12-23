@@ -142,23 +142,23 @@ export default function PlaylistDetailView({ playlist, onClose, allTracks }) {
       <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div 
-          className="p-8 text-white"
+          className="p-8 bg-white border-b-2"
           style={{ 
-            background: `linear-gradient(135deg, ${playlist.cover_color}, ${playlist.cover_color}dd)` 
+            borderColor: '#C9A84C' 
           }}
         >
           <Button
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="text-white hover:bg-white/20 mb-4"
+            className="text-[#8B0000] hover:bg-[#8B0000]/10 mb-4"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back
           </Button>
           
           <div className="flex items-start gap-4">
-            <div className="w-24 h-24 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <div className="w-24 h-24 bg-slate-100 border border-[#C9A84C] rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
               {playlist.cover_image_url ? (
                 <img src={playlist.cover_image_url} alt="Cover" className="w-full h-full object-cover" />
               ) : (
@@ -171,41 +171,41 @@ export default function PlaylistDetailView({ playlist, onClose, allTracks }) {
                   <Input
                     value={playlistName}
                     onChange={(e) => setPlaylistName(e.target.value)}
-                    className="bg-white/20 border-white/30 text-white placeholder:text-white/60 text-2xl font-bold"
+                    className="border-slate-300 text-slate-900 placeholder:text-slate-400 text-2xl font-bold"
                   />
                   <Button
                     size="sm"
                     onClick={handleUpdateName}
-                    className="bg-white/20 hover:bg-white/30"
+                    className="bg-[#8B0000] hover:bg-[#6d0000] text-white"
                   >
                     <Check className="w-4 h-4" />
                   </Button>
                 </div>
               ) : (
                 <div className="flex items-center gap-2 mb-2">
-                  <h2 className="text-3xl font-bold">{playlistName}</h2>
+                  <h2 className="text-3xl font-bold" style={{ color: '#8B0000' }}>{playlistName}</h2>
                   <Button
                     size="sm"
                     variant="ghost"
                     onClick={() => setEditingName(true)}
-                    className="text-white hover:bg-white/20"
+                    className="text-[#8B0000] hover:bg-[#8B0000]/10"
                   >
                     <Pencil className="w-4 h-4" />
                   </Button>
                 </div>
               )}
-              <p className="text-white/90 mb-2">{playlist.description}</p>
+              <p className="text-slate-600 mb-2">{playlist.description}</p>
               {playlist.theme && (
-                <Badge className="bg-white/20 text-white border-white/30">
+                <Badge className="bg-white border" style={{ color: '#8B0000', borderColor: '#C9A84C' }}>
                   {playlist.theme}
                 </Badge>
               )}
               <div className="flex gap-4 mt-3">
-                <p className="text-sm text-white/80">
+                <p className="text-sm text-slate-500">
                   {playlistTracks.length} tracks
                 </p>
                 {playlist.target_duration && (
-                  <p className="text-sm text-white/80">
+                  <p className="text-sm text-slate-500">
                     • Target: {playlist.target_duration} min
                   </p>
                 )}

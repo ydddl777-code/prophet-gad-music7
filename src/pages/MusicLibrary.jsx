@@ -8,6 +8,7 @@ import TrackRow from '../components/music/TrackRow';
 import FilterBar from '../components/music/FilterBar';
 import ProphetHeroBanner from '../components/music/ProphetHeroBanner';
 import ExtendedPlayStrip from '../components/music/ExtendedPlayStrip';
+import YouTubeSection from '../components/youtube/YouTubeSection';
 import ProphetWelcome from '../components/welcome/ProphetWelcome.jsx';
 
 import { usePlayer } from '../components/music/PlayerContext';
@@ -187,8 +188,11 @@ export default function MusicLibrary() {
       {/* Prophet Hero Banner */}
       <ProphetHeroBanner />
 
-      {/* Extended Play Strip — free-listen featured tracks */}
-      <ExtendedPlayStrip />
+      {/* Listen on YouTube — what visitors see while the catalog is hidden */}
+      <YouTubeSection />
+
+      {/* Extended Play Strip — admin only while the catalog is hidden */}
+      {authChecked && isAdmin && <ExtendedPlayStrip />}
 
 
       {/* Library Header */}
@@ -199,6 +203,11 @@ export default function MusicLibrary() {
               <h2 className="text-2xl font-bold" style={{color: '#8B0000'}}>
                 Prophetic Music Catalog
               </h2>
+              {authChecked && !isAdmin && (
+                <p className="text-slate-600 text-sm mt-1">
+                  The song catalog is being updated. Every song is available on YouTube above.
+                </p>
+              )}
             </div>
             <div className="flex items-center gap-3">
               {authChecked && isAdmin && tracks.filter(t => t.is_dormant).length > 0 && (
@@ -261,8 +270,8 @@ export default function MusicLibrary() {
           </div>
         )}
 
-        {/* Filters */}
-        {tracks.length > 0 && (
+        {/* Filters — admin only while the catalog is hidden */}
+        {authChecked && isAdmin && tracks.length > 0 && (
           <FilterBar
             genres={genres}
             onSearchChange={setSearchTerm}
@@ -287,8 +296,8 @@ export default function MusicLibrary() {
           </div>
         )}
 
-        {/* Tracks Display */}
-        {isLoading ? (
+        {/* Tracks Display — admin only while the catalog is hidden */}
+        {authChecked && isAdmin && (isLoading ? (
           <div className="text-center py-12">
             <div className="w-12 h-12 border-4 border-[#8B0000] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
             <p className="text-slate-400">Loading your library...</p>
@@ -306,7 +315,7 @@ export default function MusicLibrary() {
             {renderSection(spanishTracks, 'PGMC Catalog — Spanish', 'Dominican Spanish · Bachata · Amor y Vida', '🇩🇴')}
             {renderSection(creoleTracks, 'PGMC Catalog — Haitian Creole', 'Kreyòl · Leve · Pwofesi', '🇭🇹')}
           </>
-        )}
+        ))}
 
         {/* E-Book Store moved above */}
       </div>

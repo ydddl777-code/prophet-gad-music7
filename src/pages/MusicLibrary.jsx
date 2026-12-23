@@ -188,7 +188,7 @@ export default function MusicLibrary() {
       )}
 
       {/* Prophet Hero Banner */}
-      <ProphetHeroBanner />
+      <ProphetHeroBanner showVideoStrip={authChecked && isAdmin} />
 
       {/* Listen on YouTube — what visitors see while the catalog is hidden */}
       <YouTubeSection />

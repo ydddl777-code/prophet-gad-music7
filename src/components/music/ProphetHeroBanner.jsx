@@ -27,7 +27,7 @@ const AVATARS = [
 
 
 
-export default function ProphetHeroBanner() {
+export default function ProphetHeroBanner({ showVideoStrip = false }) {
   const [avatarIndex, setAvatarIndex] = useState(0);
   const [showWhoIsGad, setShowWhoIsGad] = useState(false);
   const [lang, setLang] = useState(() => localStorage.getItem('pg_lang') || 'English');
@@ -156,8 +156,8 @@ export default function ProphetHeroBanner() {
         </div>
       </div>
 
-      {/* VIDEO STRIP */}
-      <VideoStrip />
+      {/* VIDEO STRIP — admin only */}
+      {showVideoStrip && <VideoStrip />}
 
       {/* MODALS */}
       {showWhoIsGad && <WhoIsGadPanel onClose={() => setShowWhoIsGad(false)} />}

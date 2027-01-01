@@ -4,6 +4,7 @@ import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import PageNav from './components/PageNav';
 import PageNotFound from './lib/PageNotFound';
 import AdminRoute from './components/AdminRoute';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -69,10 +70,10 @@ const AuthenticatedApp = () => {
       <Route path="/EbookStore" element={<LayoutWrapper currentPageName="EbookStore"><EbookStore /></LayoutWrapper>} />
       <Route path="/BookCoversGallery" element={<AdminRoute><LayoutWrapper currentPageName="BookCoversGallery"><BookCoversGallery /></LayoutWrapper></AdminRoute>} />
       <Route path="/ComingSoon" element={<LayoutWrapper currentPageName="ComingSoon"><ComingSoon /></LayoutWrapper>} />
-      <Route path="/AdminImport" element={<AdminRoute><AdminImport /></AdminRoute>} />
+      <Route path="/AdminImport" element={<AdminRoute><PageNav /><AdminImport /></AdminRoute>} />
       <Route path="/SongFamilies" element={<AdminRoute><LayoutWrapper currentPageName="SongFamilies"><SongFamilies /></LayoutWrapper></AdminRoute>} />
-      <Route path="/VideoUploader" element={<AdminRoute><VideoUploader /></AdminRoute>} />
-      <Route path="*" element={<PageNotFound />} />
+      <Route path="/VideoUploader" element={<AdminRoute><PageNav /><VideoUploader /></AdminRoute>} />
+      <Route path="*" element={<><PageNav /><PageNotFound /></>} />
     </Routes>
   );
 };

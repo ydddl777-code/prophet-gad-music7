@@ -12,7 +12,9 @@ export default function PageNav() {
   const { pathname } = useLocation();
 
   // Every page opens at its top.
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const goBack = () => {
     // idx counts the pages opened inside this site. At 0 there is nothing of

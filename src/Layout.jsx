@@ -8,11 +8,12 @@ import Footer from './components/Footer';
 
 function LayoutContent({ children, currentPageName }) {
   const { currentTrack } = usePlayer();
+  const isFront = currentPageName === 'FrontPage';
 
   return (
     <div className="min-h-screen bg-white relative">
-      {/* The front page opens with the banner; its links are large and sit lower on the page. */}
-      {currentPageName !== 'MusicLibrary' && (
+      {/* The front page opens with the banner and needs no bar. */}
+      {!isFront && (
         <>
           <PageNav />
           <header className="bg-white border-b border-[#cfdcc9] px-4 py-5 text-center">
@@ -24,6 +25,7 @@ function LayoutContent({ children, currentPageName }) {
             </p>
             <div className="mt-4 flex items-center justify-center gap-3 flex-wrap">
               {[
+                { path: '/Listen', label: 'Listen' },
                 { path: '/EbookStore', label: 'E-Books' },
                 { path: '/Playlists', label: 'Playlists' },
               ].map(item => (
@@ -42,7 +44,8 @@ function LayoutContent({ children, currentPageName }) {
       )}
 
       <main className={currentTrack ? 'pb-24' : ''}>{children}</main>
-      <Footer />
+      {/* The front page has its own short last line. */}
+      {!isFront && <Footer />}
       <NavArrow />
       <MusicPlayer />
     </div>

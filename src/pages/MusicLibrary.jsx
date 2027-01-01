@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import UploadSection from '../components/music/UploadSection';
 import TrackRow from '../components/music/TrackRow';
 import FilterBar from '../components/music/FilterBar';
-import ProphetHeroBanner from '../components/music/ProphetHeroBanner';
+import VideoStrip from '../components/music/VideoStrip';
 import ExtendedPlayStrip from '../components/music/ExtendedPlayStrip';
 import YouTubeSection from '../components/youtube/YouTubeSection';
 import MoreLinks from '../components/music/MoreLinks';
@@ -188,8 +188,8 @@ export default function MusicLibrary() {
         />
       )}
 
-      {/* Prophet Hero Banner */}
-      <ProphetHeroBanner showVideoStrip={authChecked && isAdmin} />
+      {/* Video strip — admin only */}
+      {authChecked && isAdmin && <VideoStrip />}
 
       {/* Listen on YouTube — what visitors see while the catalog is hidden */}
       <YouTubeSection />

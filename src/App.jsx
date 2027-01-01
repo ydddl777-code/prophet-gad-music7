@@ -11,6 +11,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import CoverArtManager from './pages/CoverArtManager';
 import EbookStore from './pages/EbookStore';
+import FrontPage from './pages/FrontPage';
 import MusicLibrary from './pages/MusicLibrary';
 import BookCoversGallery from './pages/BookCoversGallery';
 import ComingSoon from './pages/ComingSoon';
@@ -51,10 +52,11 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       <Route path="/" element={
-        <LayoutWrapper currentPageName="MusicLibrary">
-          <MusicLibrary />
+        <LayoutWrapper currentPageName="FrontPage">
+          <FrontPage />
         </LayoutWrapper>
       } />
+      <Route path="/Listen" element={<LayoutWrapper currentPageName="Listen"><MusicLibrary /></LayoutWrapper>} />
       {Object.entries(Pages).map(([path, Page]) => (
         <Route
           key={path}

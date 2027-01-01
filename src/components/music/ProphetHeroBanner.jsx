@@ -35,13 +35,32 @@ export default function ProphetHeroBanner({ showVideoStrip = false }) {
 
   return (
     <div className="mb-10">
-      {/* PEACEFUL BANNER */}
-      <div className="w-full bg-[#eef3ea]">
-        <img
-          src="/images/meadow-harp-banner.jpg"
-          alt="A harp player walking beside a quiet stream in a green meadow"
-          className="w-full h-auto block"
-        />
+      {/* MEADOW HERO with title box */}
+      <section
+        className="relative w-full flex flex-col items-center md:flex-row md:items-center md:justify-end md:px-0 md:py-6 md:min-h-[clamp(300px,30vw,460px)] bg-[#eef3ea] md:bg-[#cfe0ee] md:bg-[url('/images/meadow-couple-hero.jpg')] md:bg-cover md:bg-no-repeat md:bg-[position:center_56%]"
+        aria-label="A man with a harp and a woman carrying a basket of fruit walk beside a quiet stream in a flowering meadow"
+      >
+        {/* Phone: picture on top, title box underneath so the couple stays in view */}
+        <div className="md:hidden w-full h-[280px] bg-cover bg-no-repeat bg-[position:22%_55%]"
+          style={{ backgroundImage: "url('/images/meadow-couple-hero.jpg')" }} />
+        <div className="w-[calc(100%-2rem)] md:w-[45%] max-w-[680px] md:max-w-none my-4 md:my-0 md:mr-[18%] md:self-center text-center"
+          style={{ containerType: 'inline-size' }}>
+          <div className="rounded-[18px]" style={{ background: 'rgba(52, 72, 78, 0.18)', padding: '2.6cqw 3cqw 3cqw' }}>
+            <h1 className="m-0 font-extrabold whitespace-nowrap"
+              style={{ color: '#f7d560', textShadow: '0 2px 4px rgba(0,0,0,0.6)', fontSize: 'clamp(1rem, 7.6cqw, 4rem)', lineHeight: 1.15 }}>
+              Remnant Seed Labs
+            </h1>
+            <p className="mb-0 font-bold whitespace-nowrap"
+              style={{ color: '#ffffff', textShadow: '0 1px 4px rgba(0,0,0,0.75)', fontSize: 'clamp(0.55rem, 3.05cqw, 1.6rem)', marginTop: '0.35em' }}>
+              Presents the music of Prophet Gad &amp; Prophetess Huldah
+            </p>
+          </div>
+        </div>
+      </section>
+      <div className="w-full flex justify-end px-4 md:px-[5%] pt-2 bg-[#f4f7f1]">
+        <span className="inline-block px-3 py-0.5 rounded-full border border-[#b5473c] text-[#b5473c] font-bold tracking-[1.5px]" style={{ fontSize: '0.7rem' }}>
+          BETA
+        </span>
       </div>
 
       {/* HERO */}
@@ -65,11 +84,11 @@ export default function ProphetHeroBanner({ showVideoStrip = false }) {
         <div className="relative max-w-7xl mx-auto px-6 pt-8 pb-10 flex flex-col items-center gap-8">
 
           {/* OUR AVATARS */}
-          <div className="w-full max-w-sm">
+          <div className="w-fit max-w-full mx-auto">
             <img
               src="/images/gad-huldah-avatars.jpg"
               alt="AI Avatar Prophet Gad and AI Avatar Prophetess Huldah"
-              className="w-full h-auto block rounded-2xl shadow-md border border-[#dfe8da]"
+              className="block w-auto h-auto max-w-full max-h-[62vh] mx-auto rounded-2xl shadow-md border border-[#dfe8da]"
             />
             <div className="grid grid-cols-2 gap-3 mt-4 text-center">
               <div className="text-[#2f4a3a] font-black text-base sm:text-xl leading-tight">

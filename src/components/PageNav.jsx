@@ -2,12 +2,10 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Home } from 'lucide-react';
 
-const BUTTON =
-  'inline-flex items-center gap-2 rounded-full px-5 h-12 text-lg font-bold whitespace-nowrap transition hover:brightness-95';
-
 /**
- * The same bar on every inside page: Back at the top left, Home at the top
- * right. It stays in view while the page scrolls.
+ * The same bar on every inside page: a big green Back button in the center,
+ * easy to find for older visitors, and Home at the right. It stays in view
+ * while the page scrolls.
  */
 export default function PageNav() {
   const navigate = useNavigate();
@@ -22,24 +20,29 @@ export default function PageNav() {
   return (
     <nav
       aria-label="Page"
-      className="sticky top-0 z-40 flex h-16 items-center justify-between px-3 md:px-6"
+      className="sticky top-0 z-40 grid h-20 grid-cols-[1fr_auto_1fr] items-center px-2 md:px-6"
       style={{
         background: '#f4f7f1',
         borderBottom: '1px solid #cfdcc9',
         fontFamily: 'Arial, "Helvetica Neue", Helvetica, sans-serif',
       }}
     >
-      <button type="button" onClick={goBack} className={BUTTON} style={{ background: '#4f7a5e', color: '#ffffff' }}>
-        <ArrowLeft className="h-6 w-6" aria-hidden="true" />
+      <button
+        type="button"
+        onClick={goBack}
+        className="col-start-2 inline-flex h-[60px] items-center gap-3 whitespace-nowrap rounded-full pl-7 pr-9 text-[26px] font-bold transition hover:brightness-95"
+        style={{ background: '#4f7a5e', color: '#ffffff', boxShadow: '0 4px 14px rgba(47,74,58,0.30)' }}
+      >
+        <ArrowLeft className="h-9 w-9" strokeWidth={3} aria-hidden="true" />
         Back
       </button>
       <button
         type="button"
         onClick={() => navigate('/')}
-        className={BUTTON}
+        className="justify-self-end inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full px-3 text-lg font-bold transition hover:brightness-95 sm:px-5"
         style={{ background: '#ffffff', color: '#2f4a3a', border: '2px solid #4f7a5e' }}
       >
-        <Home className="h-5 w-5" aria-hidden="true" />
+        <Home className="hidden h-5 w-5 sm:block" aria-hidden="true" />
         Home
       </button>
     </nav>

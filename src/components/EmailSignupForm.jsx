@@ -46,11 +46,11 @@ export default function EmailSignupForm() {
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-md text-left">
-      <p className="text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
-        <Mail className="w-4 h-4" style={{ color: '#2f4a3a' }} />
+      <p className="text-xl font-bold text-[#2f4a3a] mb-1 flex items-center gap-2">
+        <Mail className="w-5 h-5" style={{ color: '#2f4a3a' }} />
         Join the mailing list
       </p>
-      <p className="text-xs text-slate-600 mb-3">
+      <p className="text-base text-[#3a5c47] mb-3">
         New songs, prophecies and releases. We never share your email.
       </p>
       <div className="flex flex-col sm:flex-row gap-2">
@@ -78,7 +78,7 @@ export default function EmailSignupForm() {
           {saving ? 'Saving...' : 'Sign Up'}
         </Button>
       </div>
-      {error && <p className="text-xs text-red-700 mt-2">{error}</p>}
+      {error && <p className="text-base text-red-700 mt-2">{error}</p>}
     </form>
   );
 }

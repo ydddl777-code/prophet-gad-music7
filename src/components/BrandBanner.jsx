@@ -51,11 +51,8 @@ export const BrandBanner = ({ title, subtitle, verse, verseRef, picture = '/imag
           </p>
           <Beta style={{ fontSize: 'max(14px, 1.15vw)' }} />
         </div>
-        <p className="m-0 whitespace-nowrap font-bold text-white" style={{ fontSize: '2.1vw', lineHeight: 1.3, marginTop: '0.8vw', textShadow: softShadow }}>
-          {verse}
-        </p>
-        <p className="m-0 font-bold" style={{ color: '#ffe06b', fontSize: 'max(16px, 1.5vw)', lineHeight: 1.3, textShadow: softShadow }}>
-          {verseRef}
+        <p className="m-0 whitespace-nowrap font-bold text-white" style={{ fontSize: '2vw', lineHeight: 1.3, marginTop: '0.8vw', textShadow: softShadow }}>
+          {verse} <span className="ml-[0.6vw]">{verseRef}</span>
         </p>
       </div>
     </div>

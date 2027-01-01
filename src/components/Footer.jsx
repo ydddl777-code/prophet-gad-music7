@@ -8,7 +8,7 @@ export default function Footer() {
         <EmailSignupForm />
         <div className="w-16 h-px" style={{ backgroundColor: '#C9A84C' }} />
         <p className="text-sm text-slate-700 text-center">
-          © 2026 Remnant Seed Labs LLC · Thread Bear Music · Prophet Gad
+          © {new Date().getFullYear()} Remnant Seed Labs LLC
         </p>
       </div>
     </footer>

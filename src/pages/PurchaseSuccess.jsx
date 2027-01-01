@@ -112,7 +112,7 @@ export default function PurchaseSuccess() {
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4 text-left">
               <p className="text-xs text-amber-700 font-semibold uppercase tracking-wider mb-1">Artist</p>
               <p className="font-semibold text-slate-800">{trackArtist}</p>
-              <p className="text-xs text-slate-500 mt-1">Thread Bear Music · Remnant Seed Labs LLC</p>
+              <p className="text-xs text-slate-500 mt-1">Remnant Seed Labs LLC</p>
             </div>
 
             <div className="flex items-center gap-2 bg-green-50 border border-green-200 rounded-xl p-3 mb-5 text-left">

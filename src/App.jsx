@@ -6,7 +6,7 @@ import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNav from './components/PageNav';
 import PageNotFound from './lib/PageNotFound';
-import AdminRoute from './components/AdminRoute';
+import OwnerOnly from './components/OwnerOnly';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import CoverArtManager from './pages/CoverArtManager';
@@ -56,25 +56,29 @@ const AuthenticatedApp = () => {
           <FrontPage />
         </LayoutWrapper>
       } />
-      <Route path="/Listen" element={<LayoutWrapper currentPageName="Listen"><MusicLibrary /></LayoutWrapper>} />
+      {/* Jan 1 2027: visitors see the front page only. The big catalog and the
+          pay and download pages are kept, but open for the owner alone. */}
+      <Route path="/Listen" element={<OwnerOnly><LayoutWrapper currentPageName="Listen"><MusicLibrary /></LayoutWrapper></OwnerOnly>} />
       {Object.entries(Pages).map(([path, Page]) => (
         <Route
           key={path}
           path={`/${path}`}
           element={
-            <LayoutWrapper currentPageName={path}>
-              <Page />
-            </LayoutWrapper>
+            <OwnerOnly>
+              <LayoutWrapper currentPageName={path}>
+                <Page />
+              </LayoutWrapper>
+            </OwnerOnly>
           }
         />
       ))}
-      <Route path="/CoverArtManager" element={<AdminRoute><LayoutWrapper currentPageName="CoverArtManager"><CoverArtManager /></LayoutWrapper></AdminRoute>} />
-      <Route path="/EbookStore" element={<LayoutWrapper currentPageName="EbookStore"><EbookStore /></LayoutWrapper>} />
-      <Route path="/BookCoversGallery" element={<AdminRoute><LayoutWrapper currentPageName="BookCoversGallery"><BookCoversGallery /></LayoutWrapper></AdminRoute>} />
-      <Route path="/ComingSoon" element={<LayoutWrapper currentPageName="ComingSoon"><ComingSoon /></LayoutWrapper>} />
-      <Route path="/AdminImport" element={<AdminRoute><PageNav /><AdminImport /></AdminRoute>} />
-      <Route path="/SongFamilies" element={<AdminRoute><LayoutWrapper currentPageName="SongFamilies"><SongFamilies /></LayoutWrapper></AdminRoute>} />
-      <Route path="/VideoUploader" element={<AdminRoute><PageNav /><VideoUploader /></AdminRoute>} />
+      <Route path="/CoverArtManager" element={<OwnerOnly><LayoutWrapper currentPageName="CoverArtManager"><CoverArtManager /></LayoutWrapper></OwnerOnly>} />
+      <Route path="/EbookStore" element={<OwnerOnly><LayoutWrapper currentPageName="EbookStore"><EbookStore /></LayoutWrapper></OwnerOnly>} />
+      <Route path="/BookCoversGallery" element={<OwnerOnly><LayoutWrapper currentPageName="BookCoversGallery"><BookCoversGallery /></LayoutWrapper></OwnerOnly>} />
+      <Route path="/ComingSoon" element={<OwnerOnly><LayoutWrapper currentPageName="ComingSoon"><ComingSoon /></LayoutWrapper></OwnerOnly>} />
+      <Route path="/AdminImport" element={<OwnerOnly><PageNav /><AdminImport /></OwnerOnly>} />
+      <Route path="/SongFamilies" element={<OwnerOnly><LayoutWrapper currentPageName="SongFamilies"><SongFamilies /></LayoutWrapper></OwnerOnly>} />
+      <Route path="/VideoUploader" element={<OwnerOnly><PageNav /><VideoUploader /></OwnerOnly>} />
       <Route path="*" element={<><PageNav /><PageNotFound /></>} />
     </Routes>
   );

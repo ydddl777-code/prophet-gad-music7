@@ -98,11 +98,11 @@ export default function Playlists() {
           <div className="w-24 h-px mx-auto my-4" style={{ backgroundColor: '#9bb8a3' }} />
           <p className="text-slate-600">Our curated song playlists are being prepared. Until then, every song is available on YouTube.</p>
           <Link
-            to="/"
+            to="/Listen"
             className="inline-block mt-6 px-6 py-3 rounded-full font-bold text-white border-2"
             style={{ backgroundColor: '#2f4a3a', borderColor: '#9bb8a3' }}
           >
-            Listen on YouTube
+            Hear the Music
           </Link>
         </div>
       ) : (

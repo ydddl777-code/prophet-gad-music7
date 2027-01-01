@@ -22,8 +22,8 @@ export default function FrontPage() {
 
   const last = [
     { label: 'E-Books', to: '/EbookStore' },
-    { label: 'Playlists', to: '/Playlists' },
-    ...(isAdmin ? [{ label: 'My catalog', to: '/Listen#music-catalog' }] : []),
+    // Song playlists are still being prepared for visitors, so only the owner sees them here.
+    ...(isAdmin ? [{ label: 'My playlists', to: '/Playlists' }, { label: 'My catalog', to: '/Listen' }] : []),
   ];
 
   return (

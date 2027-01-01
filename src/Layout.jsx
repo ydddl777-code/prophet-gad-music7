@@ -27,7 +27,6 @@ function LayoutContent({ children, currentPageName }) {
               {[
                 { path: '/Listen', label: 'Listen' },
                 { path: '/EbookStore', label: 'E-Books' },
-                { path: '/Playlists', label: 'Playlists' },
               ].map(item => (
                 <Link
                   key={item.path}

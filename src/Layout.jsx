@@ -18,9 +18,10 @@ function LayoutContent({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen bg-white relative">
+      {/* The front page opens with the banner; its links are large and sit lower on the page. */}
+      {currentPageName !== 'MusicLibrary' && (
       <nav className="bg-white border-b border-slate-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6">
-          {currentPageName !== 'MusicLibrary' && (
           <div className="flex items-center gap-8 h-20">
             <div className="flex items-center gap-6 font-bold text-xl flex-1">
               {/* Center Title - Takes full width */}
@@ -35,10 +36,9 @@ function LayoutContent({ children, currentPageName }) {
               </div>
             </div>
           </div>
-          )}
 
           {/* Main navigation — full labels for clarity */}
-          <div className={`flex items-center justify-center gap-2 sm:gap-4 pb-3 flex-wrap ${currentPageName === 'MusicLibrary' ? 'pt-3' : ''}`}>
+          <div className="flex items-center justify-center gap-2 sm:gap-4 pb-3 flex-wrap">
             {[
               { path: '/', label: 'Music Library' },
               { path: '/EbookStore', label: 'E-Books' },
@@ -56,6 +56,7 @@ function LayoutContent({ children, currentPageName }) {
           </div>
         </div>
       </nav>
+      )}
 
       <main className={currentTrack ? 'pb-24' : ''}>{children}</main>
       <Footer />

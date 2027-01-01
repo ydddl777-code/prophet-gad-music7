@@ -9,6 +9,7 @@ import FilterBar from '../components/music/FilterBar';
 import ProphetHeroBanner from '../components/music/ProphetHeroBanner';
 import ExtendedPlayStrip from '../components/music/ExtendedPlayStrip';
 import YouTubeSection from '../components/youtube/YouTubeSection';
+import MoreLinks from '../components/music/MoreLinks';
 import ProphetWelcome from '../components/welcome/ProphetWelcome.jsx';
 
 import { usePlayer } from '../components/music/PlayerContext';
@@ -192,6 +193,7 @@ export default function MusicLibrary() {
 
       {/* Listen on YouTube — what visitors see while the catalog is hidden */}
       <YouTubeSection />
+      <MoreLinks />
 
       {/* Extended Play Strip — admin only while the catalog is hidden */}
       {authChecked && isAdmin && <ExtendedPlayStrip />}

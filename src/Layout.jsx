@@ -45,7 +45,7 @@ function LayoutContent({ children, currentPageName }) {
       <main className={currentTrack ? 'pb-24' : ''}>{children}</main>
       {/* The front page has its own short last line. */}
       {!isFront && <Footer />}
-      <NavArrow />
+      {!isFront && <NavArrow />}
       <MusicPlayer />
     </div>
   );

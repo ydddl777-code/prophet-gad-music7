@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 
 const LINKS = [
   { label: 'E-Books', to: '/EbookStore' },
-  { label: 'Playlists', to: '/Playlists' },
   { label: 'Fervent Counsel', href: 'https://pgfc.ai' },
   { label: 'Clear Signal', href: 'https://pgcs.ai' },
   { label: 'The Threshing Floor', href: 'https://pgdd.ai' },

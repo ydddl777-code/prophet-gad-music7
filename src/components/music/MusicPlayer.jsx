@@ -71,7 +71,7 @@ export default function MusicPlayer() {
         <div className="fixed bottom-20 right-4 z-50 bg-white border border-slate-200 rounded-2xl p-5 shadow-2xl w-72">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-slate-900 font-bold text-sm flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4" style={{color: '#8B0000'}} />
+              <SlidersHorizontal className="w-4 h-4" style={{color: '#2f4a3a'}} />
               Equalizer
             </h3>
             <button onClick={() => setShowEQ(false)} className="text-slate-500 hover:text-slate-900">
@@ -114,7 +114,7 @@ export default function MusicPlayer() {
           {/* Reset */}
           <button
             onClick={() => EQ_BANDS.forEach(b => setEqBand(b.key, 0))}
-            className="w-full text-xs text-slate-600 hover:text-slate-900 border border-slate-300 hover:border-[#8B0000] rounded-lg py-1.5 transition-colors"
+            className="w-full text-xs text-slate-600 hover:text-slate-900 border border-slate-300 hover:border-[#2f4a3a] rounded-lg py-1.5 transition-colors"
           >
             Reset EQ
           </button>
@@ -124,21 +124,21 @@ export default function MusicPlayer() {
       {/* Preview Ended — Buy Prompt */}
       {previewEnded && currentTrack && (
         <div className="fixed bottom-16 left-0 right-0 z-50 flex justify-center px-4">
-          <div className="bg-white border border-[#8B0000]/40 rounded-2xl px-5 py-4 shadow-2xl flex flex-col gap-3 max-w-md w-full">
+          <div className="bg-white border border-[#2f4a3a]/40 rounded-2xl px-5 py-4 shadow-2xl flex flex-col gap-3 max-w-md w-full">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-slate-900 font-bold text-sm truncate">{currentTrack.title}</p>
                 {currentTrack.file_url?.endsWith('.mp4') ? (
-                  <p className="text-xs mt-0.5" style={{color: '#8B0000'}}>🎬 Video preview ended — own the full music video!</p>
+                  <p className="text-xs mt-0.5" style={{color: '#2f4a3a'}}>🎬 Video preview ended — own the full music video!</p>
                 ) : (
-                  <p className="text-xs mt-0.5" style={{color: '#8B0000'}}>Preview ended — buy to hear the full song</p>
+                  <p className="text-xs mt-0.5" style={{color: '#2f4a3a'}}>Preview ended — buy to hear the full song</p>
                 )}
               </div>
               <button onClick={dismissPreview} className="text-slate-500 hover:text-slate-800 text-lg leading-none flex-shrink-0">&times;</button>
             </div>
             {currentTrack.file_url?.endsWith('.mp4') && (
               <p className="text-slate-600 text-xs leading-relaxed">
-                To purchase and download the full music video, tap the <span className="font-semibold" style={{color: '#8B0000'}}>Buy</span> button below or find this track in the catalog and tap its purchase button.
+                To purchase and download the full music video, tap the <span className="font-semibold" style={{color: '#2f4a3a'}}>Buy</span> button below or find this track in the catalog and tap its purchase button.
               </p>
             )}
             <button
@@ -154,7 +154,7 @@ export default function MusicPlayer() {
                 });
                 if (res.data?.url) window.location.href = res.data.url;
               }}
-              className="w-full bg-[#8B0000] hover:bg-[#6d0000] text-white font-bold text-sm px-4 py-2.5 rounded-full"
+              className="w-full bg-[#2f4a3a] hover:bg-[#233a2d] text-white font-bold text-sm px-4 py-2.5 rounded-full"
             >
               🛒 Buy Full {currentTrack.file_url?.endsWith('.mp4') ? 'Music Video' : 'Song'} — ${(currentTrack.price || 1.99).toFixed(2)}
             </button>
@@ -171,9 +171,9 @@ export default function MusicPlayer() {
         >
           <div
             className="h-full relative"
-            style={{ backgroundColor: '#8B0000', width: `${progress}%` }}
+            style={{ backgroundColor: '#2f4a3a', width: `${progress}%` }}
           >
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-white border-2 rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity" style={{borderColor: '#8B0000'}} />
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 bg-white border-2 rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity" style={{borderColor: '#2f4a3a'}} />
           </div>
         </div>
 
@@ -189,14 +189,14 @@ export default function MusicPlayer() {
             {/* Cover art right next to rewind */}
             <div className="flex-shrink-0">
               {currentTrack.cover_art_url ? (
-                <img src={currentTrack.cover_art_url} alt="cover" className="w-10 h-10 rounded-lg object-cover shadow ring-1 ring-[#8B0000]/30" />
+                <img src={currentTrack.cover_art_url} alt="cover" className="w-10 h-10 rounded-lg object-cover shadow ring-1 ring-[#2f4a3a]/30" />
               ) : (
-                <div className="w-10 h-10 rounded-lg bg-[#8B0000] flex items-center justify-center shadow">
+                <div className="w-10 h-10 rounded-lg bg-[#2f4a3a] flex items-center justify-center shadow">
                   <Music className="w-5 h-5 text-white" />
                 </div>
               )}
             </div>
-            <Button variant="ghost" size="icon" onClick={previous} disabled={currentIndex <= 0} title="Previous track" aria-label="Previous track" className="h-9 w-9 disabled:opacity-30 text-slate-600 hover:text-[#8B0000] hover:bg-slate-100">
+            <Button variant="ghost" size="icon" onClick={previous} disabled={currentIndex <= 0} title="Previous track" aria-label="Previous track" className="h-9 w-9 disabled:opacity-30 text-slate-600 hover:text-[#2f4a3a] hover:bg-slate-100">
               <SkipBack className="w-5 h-5" />
             </Button>
             <Button
@@ -204,7 +204,7 @@ export default function MusicPlayer() {
               size="icon"
               title={isPlaying ? 'Pause' : 'Play'}
               aria-label={isPlaying ? 'Pause' : 'Play'}
-              className="h-11 w-11 bg-[#8B0000] hover:bg-[#6d0000] text-white rounded-full shadow-md"
+              className="h-11 w-11 bg-[#2f4a3a] hover:bg-[#233a2d] text-white rounded-full shadow-md"
             >
               {isLoading
                 ? <Loader2 className="w-5 h-5 animate-spin" />
@@ -212,7 +212,7 @@ export default function MusicPlayer() {
                   ? <Pause className="w-5 h-5" />
                   : <Play className="w-5 h-5" />}
             </Button>
-            <Button variant="ghost" size="icon" onClick={next} disabled={currentIndex >= queueLength - 1} title="Next track" aria-label="Next track" className="h-9 w-9 disabled:opacity-30 text-slate-600 hover:text-[#8B0000] hover:bg-slate-100">
+            <Button variant="ghost" size="icon" onClick={next} disabled={currentIndex >= queueLength - 1} title="Next track" aria-label="Next track" className="h-9 w-9 disabled:opacity-30 text-slate-600 hover:text-[#2f4a3a] hover:bg-slate-100">
               <SkipForward className="w-5 h-5" />
             </Button>
             <span className="text-xs text-slate-600 font-mono whitespace-nowrap">
@@ -223,12 +223,12 @@ export default function MusicPlayer() {
           {/* Right: volume + video */}
           <div className="flex items-center gap-1 flex-shrink-0">
             {isVideoFile && (
-              <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-600 hover:text-[#8B0000] hover:bg-slate-100" onClick={() => setShowVideoMode(true)} title="Fullscreen Video">
+              <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-600 hover:text-[#2f4a3a] hover:bg-slate-100" onClick={() => setShowVideoMode(true)} title="Fullscreen Video">
                 <Maximize2 className="w-4 h-4" />
               </Button>
             )}
             <div className="relative hidden sm:flex items-center">
-              <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-600 hover:text-[#8B0000] hover:bg-slate-100" title="Volume" aria-label="Volume" onClick={() => { setShowVolume(!showVolume); setShowEQ(false); }}>
+              <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-600 hover:text-[#2f4a3a] hover:bg-slate-100" title="Volume" aria-label="Volume" onClick={() => { setShowVolume(!showVolume); setShowEQ(false); }}>
                 <VolumeIcon className="w-4 h-4" />
               </Button>
               {showVolume && (

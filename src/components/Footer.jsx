@@ -3,10 +3,10 @@ import EmailSignupForm from './EmailSignupForm';
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t-2 mt-16" style={{ borderTopColor: '#C9A84C' }}>
+    <footer className="bg-white border-t-2 mt-16" style={{ borderTopColor: '#9bb8a3' }}>
       <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col items-center gap-6">
         <EmailSignupForm />
-        <div className="w-16 h-px" style={{ backgroundColor: '#C9A84C' }} />
+        <div className="w-16 h-px" style={{ backgroundColor: '#9bb8a3' }} />
         <p className="text-sm text-slate-700 text-center">
           © {new Date().getFullYear()} Remnant Seed Labs LLC
         </p>

@@ -123,7 +123,7 @@ export default function PurchaseSuccess() {
             <Button
               onClick={handleDownload}
               disabled={downloading}
-              className="w-full bg-[#8B0000] hover:bg-[#6d0000] text-white font-semibold py-3 mb-3"
+              className="w-full bg-[#2f4a3a] hover:bg-[#233a2d] text-white font-semibold py-3 mb-3"
             >
               {downloading ? (
                 <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Downloading...</>

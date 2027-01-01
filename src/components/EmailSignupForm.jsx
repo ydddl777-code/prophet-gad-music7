@@ -47,7 +47,7 @@ export default function EmailSignupForm() {
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-md text-left">
       <p className="text-sm font-bold text-slate-900 mb-1 flex items-center gap-2">
-        <Mail className="w-4 h-4" style={{ color: '#8B0000' }} />
+        <Mail className="w-4 h-4" style={{ color: '#2f4a3a' }} />
         Join the mailing list
       </p>
       <p className="text-xs text-slate-600 mb-3">
@@ -73,7 +73,7 @@ export default function EmailSignupForm() {
           type="submit"
           disabled={saving}
           className="h-11 px-5 text-white font-semibold shrink-0"
-          style={{ backgroundColor: '#8B0000' }}
+          style={{ backgroundColor: '#2f4a3a' }}
         >
           {saving ? 'Saving...' : 'Sign Up'}
         </Button>

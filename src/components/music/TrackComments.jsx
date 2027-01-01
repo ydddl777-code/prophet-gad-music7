@@ -23,7 +23,7 @@ export function CommentButton({ trackId }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-1 text-slate-500 hover:text-[#8B0000] transition-colors text-xs"
+        className="flex items-center gap-1 text-slate-500 hover:text-[#2f4a3a] transition-colors text-xs"
         title="Comments"
       >
         <MessageCircle className="w-4 h-4" />
@@ -68,7 +68,7 @@ function CommentsPanel({ trackId, comments, onClose }) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
           <div className="flex items-center gap-2">
-            <MessageCircle className="w-4 h-4" style={{color: '#8B0000'}} />
+            <MessageCircle className="w-4 h-4" style={{color: '#2f4a3a'}} />
             <span className="font-semibold text-slate-900 text-sm">Comments</span>
             <span className="text-slate-500 text-xs">({comments.length})</span>
           </div>
@@ -84,11 +84,11 @@ function CommentsPanel({ trackId, comments, onClose }) {
           ) : (
             comments.map(c => (
               <div key={c.id} className="flex gap-3">
-                <div className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold" style={{backgroundColor: 'rgba(122,31,48,0.15)', color: '#8B0000'}}>
+                <div className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold" style={{backgroundColor: 'rgba(122,31,48,0.15)', color: '#2f4a3a'}}>
                   {c.author_name[0]?.toUpperCase()}
                 </div>
                 <div>
-                  <span className="text-xs font-semibold" style={{color: '#8B0000'}}>{c.author_name}</span>
+                  <span className="text-xs font-semibold" style={{color: '#2f4a3a'}}>{c.author_name}</span>
                   <p className="text-slate-700 text-sm leading-relaxed">{c.message}</p>
                 </div>
               </div>
@@ -98,13 +98,13 @@ function CommentsPanel({ trackId, comments, onClose }) {
 
         {/* Input form */}
         <form onSubmit={handleSubmit} className="border-t border-slate-200 px-5 py-4 space-y-2">
-          {error && <p className="text-xs" style={{color: '#a01828'}}>{error}</p>}
+          {error && <p className="text-xs" style={{color: '#4f7a5e'}}>{error}</p>}
           <input
             value={name}
             onChange={e => setName(e.target.value)}
             placeholder="Your name"
             maxLength={40}
-            className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#8B0000]"
+            className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#2f4a3a]"
           />
           <div className="flex gap-2">
             <input
@@ -112,13 +112,13 @@ function CommentsPanel({ trackId, comments, onClose }) {
               onChange={e => setMessage(e.target.value)}
               placeholder="Leave a message... (150 chars)"
               maxLength={150}
-              className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#8B0000]"
+              className="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#2f4a3a]"
             />
             <button
               type="submit"
               disabled={isPending || !name.trim() || !message.trim()}
               className="w-9 h-9 flex items-center justify-center disabled:opacity-40 rounded-lg flex-shrink-0"
-              style={{backgroundColor: '#8B0000'}}
+              style={{backgroundColor: '#2f4a3a'}}
             >
               <Send className="w-4 h-4 text-white" />
             </button>

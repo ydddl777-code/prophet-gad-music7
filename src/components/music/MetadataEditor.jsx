@@ -133,7 +133,7 @@ Return enhanced metadata.`,
                 className="flex-1"
               />
               {editData.duration && (
-                <span className="text-xs font-mono whitespace-nowrap bg-slate-100 border border-slate-200 px-2 py-1.5 rounded" style={{color: '#8B0000'}}>{editData.duration}</span>
+                <span className="text-xs font-mono whitespace-nowrap bg-slate-100 border border-slate-200 px-2 py-1.5 rounded" style={{color: '#2f4a3a'}}>{editData.duration}</span>
               )}
             </div>
           </div>

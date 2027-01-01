@@ -149,7 +149,7 @@ export default function MusicLibrary() {
       <div className="mb-10">
         {/* Section Header */}
         <div className="mb-3 text-center">
-          <span className="text-lg font-bold" style={{color: '#8B0000'}}>{icon} {title}</span>
+          <span className="text-lg font-bold" style={{color: '#2f4a3a'}}>{icon} {title}</span>
           <p className="text-slate-600 text-xs italic mt-1">{subtitle}</p>
         </div>
 
@@ -172,7 +172,7 @@ export default function MusicLibrary() {
         <div className="fixed bottom-4 left-4 z-50">
           <button
             onClick={() => document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' })}
-            className="bg-white hover:bg-slate-100 border border-[#8B0000]/40 text-[#8B0000] hover:text-[#6d0000] text-xs px-3 py-1.5 rounded-full backdrop-blur-sm transition-colors shadow-sm"
+            className="bg-white hover:bg-slate-100 border border-[#2f4a3a]/40 text-[#2f4a3a] hover:text-[#233a2d] text-xs px-3 py-1.5 rounded-full backdrop-blur-sm transition-colors shadow-sm"
           >
             ⚙ Admin
           </button>
@@ -203,7 +203,7 @@ export default function MusicLibrary() {
         <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h2 className="text-2xl font-bold" style={{color: '#8B0000'}}>
+              <h2 className="text-2xl font-bold" style={{color: '#2f4a3a'}}>
                 Prophetic Music Catalog
               </h2>
             </div>
@@ -217,21 +217,21 @@ export default function MusicLibrary() {
                 <>
                   <Button
                     variant="outline" size="sm"
-                    className="gap-2 border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000]/10"
+                    className="gap-2 border-[#2f4a3a] text-[#2f4a3a] hover:bg-[#2f4a3a]/10"
                     onClick={() => window.location.href = '/SongFamilies'}
                   >
                     👨‍👩‍👧‍👦 Song Families
                   </Button>
                   <Button
                     variant="outline" size="sm"
-                    className="gap-2 border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000]/10"
+                    className="gap-2 border-[#2f4a3a] text-[#2f4a3a] hover:bg-[#2f4a3a]/10"
                     onClick={() => window.location.href = '/AdminImport'}
                   >
                     🚀 Import from Supabase
                   </Button>
                   <Button
                     variant="outline" size="sm"
-                    className="gap-2 border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000]/10"
+                    className="gap-2 border-[#2f4a3a] text-[#2f4a3a] hover:bg-[#2f4a3a]/10"
                     onClick={async () => {
                       if (!confirm('Mark all image-only placeholder records as dormant?')) return;
                       try {
@@ -282,7 +282,7 @@ export default function MusicLibrary() {
               Clear
             </Button>
             <Button size="sm" onClick={handleBulkDelete} disabled={bulkDeleting}
-              className="bg-[#a01828] hover:bg-[#8a1422] text-white text-xs ml-auto">
+              className="bg-[#4f7a5e] hover:bg-[#426a50] text-white text-xs ml-auto">
               <Trash2 className="w-3.5 h-3.5 mr-1" />
               {bulkDeleting ? 'Deleting...' : `Delete ${selectedIds.size}`}
             </Button>
@@ -292,7 +292,7 @@ export default function MusicLibrary() {
         {/* Tracks Display — admin only while the catalog is hidden */}
         {authChecked && isAdmin && (isLoading ? (
           <div className="text-center py-12">
-            <div className="w-12 h-12 border-4 border-[#8B0000] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <div className="w-12 h-12 border-4 border-[#2f4a3a] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
             <p className="text-slate-400">Loading your library...</p>
           </div>
         ) : filteredTracks.length === 0 ? (

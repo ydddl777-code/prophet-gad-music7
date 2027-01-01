@@ -2,8 +2,8 @@ import React from 'react';
 
 export default function BookCoversGallery() {
   const books = [
-    { id: 1, title: "Book 1: Repent or Die", color: '#8b0000', position: 'top-left' },
-    { id: 2, title: "Book 2: Last Warning", color: '#a00000', position: 'top-center' },
+    { id: 1, title: "Book 1: Repent or Die", color: '#2f4a3a', position: 'top-left' },
+    { id: 2, title: "Book 2: Last Warning", color: '#3a5c47', position: 'top-center' },
     { id: 3, title: "Book 3: Final Hour", color: '#c41e3a', position: 'top-right' },
     { id: 4, title: "Book 4: Judgment", color: '#9d0208', position: 'bottom-left' },
     { id: 5, title: "Book 5: Awakening", color: '#b41c27', position: 'bottom-center' },
@@ -12,7 +12,7 @@ export default function BookCoversGallery() {
 
   return (
     <div className="min-h-screen bg-white p-8">
-      <h1 className="text-3xl font-bold mb-2 text-center" style={{color: '#8B0000'}}>Book Covers Gallery</h1>
+      <h1 className="text-3xl font-bold mb-2 text-center" style={{color: '#2f4a3a'}}>Book Covers Gallery</h1>
       <p className="text-slate-600 text-center mb-10">Right-click any cover → Save image as to download as PNG</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -20,7 +20,7 @@ export default function BookCoversGallery() {
           <div key={book.id} className="flex flex-col items-center">
             {/* Book Cover */}
             <div
-              className="w-64 h-96 rounded-lg shadow-2xl border-2 flex flex-col justify-between p-6 overflow-hidden relative" style={{borderColor: '#8B0000'}}
+              className="w-64 h-96 rounded-lg shadow-2xl border-2 flex flex-col justify-between p-6 overflow-hidden relative" style={{borderColor: '#2f4a3a'}}
               style={{
                 background: `linear-gradient(135deg, ${book.color}dd 0%, ${book.color} 50%, #1a1a1a 100%)`,
               }}

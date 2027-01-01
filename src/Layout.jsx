@@ -24,10 +24,10 @@ function LayoutContent({ children, currentPageName }) {
             <div className="flex items-center gap-6 font-bold text-xl flex-1">
               {/* Center Title - Takes full width */}
               <div className="flex flex-col leading-tight flex-1 text-center">
-                <span className="font-black tracking-tight text-2xl" style={{color: '#8B0000'}}>
+                <span className="font-black tracking-tight text-2xl" style={{color: '#2f4a3a'}}>
                   Remnant Seed Labs
                 </span>
-                <span className="text-[0.6rem] font-bold tracking-widest uppercase text-white px-2 py-0.5 rounded-full self-center border" style={{backgroundColor: '#8B0000', borderColor: '#C9A84C'}}>BETA</span>
+                <span className="text-[0.6rem] font-bold tracking-widest uppercase text-white px-2 py-0.5 rounded-full self-center border" style={{backgroundColor: '#2f4a3a', borderColor: '#9bb8a3'}}>BETA</span>
                 <span className="text-[0.6rem] tracking-[0.2em] uppercase text-slate-500 mt-0.5">
                   presents the music of Prophet Gad &amp; Prophetess Huldah
                 </span>
@@ -46,7 +46,7 @@ function LayoutContent({ children, currentPageName }) {
                 key={item.path}
                 to={item.path}
                 className="px-4 py-2 rounded-full border text-sm font-semibold transition-colors"
-                style={{ borderColor: '#8B0000', color: '#8B0000' }}
+                style={{ borderColor: '#2f4a3a', color: '#2f4a3a' }}
               >
                 {item.label}
               </Link>

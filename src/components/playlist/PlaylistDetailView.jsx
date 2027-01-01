@@ -144,21 +144,21 @@ export default function PlaylistDetailView({ playlist, onClose, allTracks }) {
         <div 
           className="p-8 bg-white border-b-2"
           style={{ 
-            borderColor: '#C9A84C' 
+            borderColor: '#9bb8a3' 
           }}
         >
           <Button
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="text-[#8B0000] hover:bg-[#8B0000]/10 mb-4"
+            className="text-[#2f4a3a] hover:bg-[#2f4a3a]/10 mb-4"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back
           </Button>
           
           <div className="flex items-start gap-4">
-            <div className="w-24 h-24 bg-slate-100 border border-[#C9A84C] rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <div className="w-24 h-24 bg-slate-100 border border-[#9bb8a3] rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
               {playlist.cover_image_url ? (
                 <img src={playlist.cover_image_url} alt="Cover" className="w-full h-full object-cover" />
               ) : (
@@ -176,19 +176,19 @@ export default function PlaylistDetailView({ playlist, onClose, allTracks }) {
                   <Button
                     size="sm"
                     onClick={handleUpdateName}
-                    className="bg-[#8B0000] hover:bg-[#6d0000] text-white"
+                    className="bg-[#2f4a3a] hover:bg-[#233a2d] text-white"
                   >
                     <Check className="w-4 h-4" />
                   </Button>
                 </div>
               ) : (
                 <div className="flex items-center gap-2 mb-2">
-                  <h2 className="text-3xl font-bold" style={{ color: '#8B0000' }}>{playlistName}</h2>
+                  <h2 className="text-3xl font-bold" style={{ color: '#2f4a3a' }}>{playlistName}</h2>
                   <Button
                     size="sm"
                     variant="ghost"
                     onClick={() => setEditingName(true)}
-                    className="text-[#8B0000] hover:bg-[#8B0000]/10"
+                    className="text-[#2f4a3a] hover:bg-[#2f4a3a]/10"
                   >
                     <Pencil className="w-4 h-4" />
                   </Button>
@@ -196,7 +196,7 @@ export default function PlaylistDetailView({ playlist, onClose, allTracks }) {
               )}
               <p className="text-slate-600 mb-2">{playlist.description}</p>
               {playlist.theme && (
-                <Badge className="bg-white border" style={{ color: '#8B0000', borderColor: '#C9A84C' }}>
+                <Badge className="bg-white border" style={{ color: '#2f4a3a', borderColor: '#9bb8a3' }}>
                   {playlist.theme}
                 </Badge>
               )}

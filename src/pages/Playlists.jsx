@@ -81,7 +81,7 @@ export default function Playlists() {
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-6 py-8">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{backgroundColor: '#8B0000'}}>
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{backgroundColor: '#2f4a3a'}}>
               <ListMusic className="w-7 h-7 text-white" />
             </div>
             <div>
@@ -94,13 +94,13 @@ export default function Playlists() {
 
       {!authChecked ? null : !isAdmin ? (
         <div className="max-w-3xl mx-auto px-6 py-14 text-center">
-          <h2 className="text-2xl font-black" style={{ color: '#8B0000' }}>Song Playlists</h2>
-          <div className="w-24 h-px mx-auto my-4" style={{ backgroundColor: '#C9A84C' }} />
+          <h2 className="text-2xl font-black" style={{ color: '#2f4a3a' }}>Song Playlists</h2>
+          <div className="w-24 h-px mx-auto my-4" style={{ backgroundColor: '#9bb8a3' }} />
           <p className="text-slate-600">Our curated song playlists are being prepared. Until then, every song is available on YouTube.</p>
           <Link
             to="/"
             className="inline-block mt-6 px-6 py-3 rounded-full font-bold text-white border-2"
-            style={{ backgroundColor: '#8B0000', borderColor: '#C9A84C' }}
+            style={{ backgroundColor: '#2f4a3a', borderColor: '#9bb8a3' }}
           >
             Listen on YouTube
           </Link>

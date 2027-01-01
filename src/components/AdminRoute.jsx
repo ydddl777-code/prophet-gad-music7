@@ -15,7 +15,7 @@ export default function AdminRoute({ children }) {
   if (state === 'checking') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-[#8B0000] rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-slate-200 border-t-[#2f4a3a] rounded-full animate-spin" />
       </div>
     );
   }
@@ -24,7 +24,7 @@ export default function AdminRoute({ children }) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center p-6">
         <div className="max-w-md text-center">
-          <ShieldAlert className="w-12 h-12 mx-auto mb-4" style={{ color: '#8B0000' }} />
+          <ShieldAlert className="w-12 h-12 mx-auto mb-4" style={{ color: '#2f4a3a' }} />
           <h1 className="text-xl font-bold text-slate-900 mb-2">Admin sign-in required</h1>
           <p className="text-slate-600 mb-6">
             This page is only available to the catalog administrator.
@@ -32,7 +32,7 @@ export default function AdminRoute({ children }) {
           <Link
             to="/"
             className="inline-block px-6 py-3 rounded-full font-bold text-white"
-            style={{ backgroundColor: '#8B0000' }}
+            style={{ backgroundColor: '#2f4a3a' }}
           >
             Back to the music library
           </Link>

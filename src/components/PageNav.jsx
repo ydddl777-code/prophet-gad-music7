@@ -1,5 +1,5 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Home } from 'lucide-react';
 
 /**
@@ -9,6 +9,10 @@ import { ArrowLeft, Home } from 'lucide-react';
  */
 export default function PageNav() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  // Every page opens at its top.
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
 
   const goBack = () => {
     // idx counts the pages opened inside this site. At 0 there is nothing of

@@ -22,13 +22,6 @@ function LayoutContent({ children, currentPageName }) {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center gap-8 h-20">
             <div className="flex items-center gap-6 font-bold text-xl flex-1">
-              {/* Lion Logo - Left */}
-              <img 
-                src="https://media.base44.com/images/public/698ae99a8f13115b248081e9/2a3fa5869_Lionicon.png" 
-                alt="Lion of Judah" 
-                className="w-20 h-20 object-contain"
-              />
-              
               {/* Center Title - Takes full width */}
               <div className="flex flex-col leading-tight flex-1 text-center">
                 <span className="font-black tracking-tight text-2xl" style={{color: '#8B0000'}}>
@@ -39,13 +32,6 @@ function LayoutContent({ children, currentPageName }) {
                   Thread Bear Music &mdash; Remnant Seed Labs LLC
                 </span>
               </div>
-
-              {/* Breastplate Logo - Right (symmetrical with lion on left) */}
-              <img 
-                src="https://media.base44.com/images/public/698ae99a8f13115b248081e9/07220d847_Breastplateicon.png" 
-                alt="High Priest Breastplate" 
-                className="w-20 h-20 object-contain"
-              />
             </div>
           </div>
 

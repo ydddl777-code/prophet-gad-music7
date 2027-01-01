@@ -44,13 +44,13 @@ export default function ProphetHeroBanner({ showVideoStrip = false }) {
 
   return (
     <div className="mb-10">
-      {/* TICKER */}
-      <div className="bg-white border-y border-[#8B0000]/30 py-4 px-6 relative">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-lg sm:text-xl font-black tracking-wide uppercase leading-tight mb-1" style={{color: '#a01828'}}>Earth's Last Day Final Warning Message</p>
-          <p className="text-xs sm:text-sm tracking-[0.2em] uppercase font-semibold" style={{color: '#8B0000'}}>The Hour of His Judgment Is Come</p>
-        </div>
-        <span className="absolute bottom-2 right-4 text-[0.55rem] tracking-widest uppercase" style={{color: '#a01828', opacity: 0.7}}>— Revelation 14:7</span>
+      {/* PEACEFUL BANNER */}
+      <div className="w-full bg-[#eef3ea]">
+        <img
+          src="/images/meadow-harp-banner.jpg"
+          alt="A harp player walking beside a quiet stream in a green meadow"
+          className="w-full h-auto block"
+        />
       </div>
 
       {/* HERO */}

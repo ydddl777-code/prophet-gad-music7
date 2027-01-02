@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { BrandBanner } from '../components/BrandBanner';
+import { BackButtons, BrandBanner, SiteLinks, leaveFrontPage } from '../components/SiteFrame';
 import { SINGERS, KINDS, SUPPORT_URL } from '../components/music/catalogData';
 
 const ARIAL = "Arial, 'Helvetica Neue', Helvetica, sans-serif";
@@ -65,11 +65,12 @@ export default function FrontPage() {
       className="flex min-h-screen flex-col"
       style={{ fontFamily: ARIAL, background: 'linear-gradient(180deg, #f4f7f1 0%, #ffffff 100%)' }}
     >
+      <BackButtons onBack={leaveFrontPage} />
       <BrandBanner
-        title="Remnant Seed Labs"
-        subtitle="Music Catalog"
-        verse="Praise him with the psaltery and harp."
-        verseRef="Psalm 150:3"
+        under="Music Catalog"
+        tagline="Praise him with the psaltery and harp. Psalm 150:3"
+        long
+        picture="/images/meadow-banner.jpg"
       />
 
       <main className="mx-auto w-full flex-1 px-5 pb-16 pt-12" style={{ maxWidth: 1180 }}>
@@ -128,13 +129,15 @@ export default function FrontPage() {
             Support the Outreach
           </a>
         </p>
+
+        <div className="mt-14">
+          <SiteLinks here="Music Catalog" />
+        </div>
       </main>
 
       <footer
         className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-[#dfe3d4] px-4 pb-8 pt-6 text-lg text-[#3a5c47]"
       >
-        <a href="https://prophetgad.com" className="font-bold text-[#2f4a3a] underline underline-offset-4">prophetgad.com</a>
-        <span aria-hidden="true">&middot;</span>
         {/* Only the owner sees the way into the big catalog. */}
         {isAdmin && (
           <>
